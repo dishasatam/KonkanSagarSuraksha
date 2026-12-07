@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ocean_gradient">
+
+    <!-- Center Content -->
+    <LinearLayout
+        android:id="@+id/llCenter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Logo Emblem -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardLogo"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:backgroundTint="@color/transparent"
+            android:elevation="12dp">
+
+            <ImageView
+                android:id="@+id/ivSplashLogo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/app_logo"
+                android:contentDescription="Konkan Sagar Suraksha Crest" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- App Name -->
+        <TextView
+            android:id="@+id/tvSplashTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Konkan Sagar Suraksha"
+            android:textColor="@color/deep_navy"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSplashMarathi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="कोंकण सागर सुरक्षा"
+            android:textColor="@color/cyan_accent"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tvSplashTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:text="AI-Based Real-Time Rip Current Prediction &amp; Early Warning System"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <!-- Radar Pulse Indicator -->
+        <com.konkan.sagarsuraksha.ui.PulseRadarView
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Initializing Hydrodynamic Neural Networks..."
+            android:textColor="@color/cyan_accent"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Animated Wave at Bottom -->
+    <com.konkan.sagarsuraksha.ui.WaveView
+        android:id="@+id/splashWaveView"
+        android:layout_width="match_parent"
+        android:layout_height="130dp"
+        android:layout_alignParentBottom="true" />
+
+</RelativeLayout>

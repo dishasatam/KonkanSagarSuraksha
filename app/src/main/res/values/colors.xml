@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light Ocean Theme Core Palette -->
+    <color name="ocean_abyss">#F4F8FB</color>
+    <color name="ocean_primary">#FFFFFF</color>
+    <color name="ocean_secondary">#EBF2F7</color>
+    <color name="ocean_surface">#FFFFFF</color>
+    <color name="ocean_surface_glass">#F8FAFC</color>
+    <color name="ocean_card_border">#DCE7F0</color>
+    <color name="ocean_card_elevated">#FFFFFF</color>
+    
+    <!-- Coastal Ocean Blue Accents -->
+    <color name="cyan_accent">#0284C7</color>
+    <color name="cyan_accent_glow">#200284C7</color>
+    <color name="aqua_glow">#0D9488</color>
+    <color name="sky_azure">#0EA5E9</color>
+    <color name="deep_navy">#0F172A</color>
+    
+    <!-- Real-time Rip Risk Indicators (Light Mode Optimized) -->
+    <color name="risk_low">#16A34A</color>
+    <color name="risk_low_bg">#DCFCE7</color>
+    <color name="risk_low_border">#86EFAC</color>
+    
+    <color name="risk_moderate">#D97706</color>
+    <color name="risk_moderate_bg">#FEF3C7</color>
+    <color name="risk_moderate_border">#FCD34D</color>
+    
+    <color name="risk_high">#DC2626</color>
+    <color name="risk_high_bg">#FEE2E2</color>
+    <color name="risk_high_border">#FCA5A5</color>
+    
+    <!-- Wave Canvas Colors -->
+    <color name="wave_primary">#260284C7</color>
+    <color name="wave_secondary">#330077B6</color>
+    <color name="wave_danger">#33DC2626</color>
+    <color name="wave_caution">#33D97706</color>
+    <color name="wave_calm">#3316A34A</color>
+
+    <!-- Typography (High Contrast Slate on Light) -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#334155</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_hint">#94A3B8</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

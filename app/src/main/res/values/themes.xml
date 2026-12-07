@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application light theme. -->
+    <style name="Theme.KonkanSagarSuraksha" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/cyan_accent</item>
+        <item name="colorPrimaryVariant">@color/ocean_secondary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/aqua_glow</item>
+        <item name="colorSecondaryVariant">@color/sky_azure</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Status bar color & icons (light background with dark icons). -->
+        <item name="android:statusBarColor">@color/ocean_abyss</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowBackground">@color/ocean_abyss</item>
+    </style>
+
+    <style name="Theme.KonkanSagarSuraksha.Fullscreen" parent="Theme.KonkanSagarSuraksha">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

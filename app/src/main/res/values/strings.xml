@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Konkan Sagar Suraksha</string>
+    <string name="app_tagline">AI Rip-Current Early Warning System</string>
+    <string name="app_subtagline">Advanced coastal hydrodynamic monitoring &amp; hazard forecasting across Maharashtra coastline</string>
+    
+    <!-- Districts -->
+    <string name="district_all">All Beaches</string>
+    <string name="district_palghar">Palghar</string>
+    <string name="district_raigad">Raigad</string>
+    <string name="district_ratnagiri">Ratnagiri</string>
+    <string name="district_sindhudurg">Sindhudurg</string>
+
+    <!-- Risk Status -->
+    <string name="risk_safe">LOW RISK • SAFE TO SWIM</string>
+    <string name="risk_caution">MODERATE RISK • CAUTION</string>
+    <string name="risk_danger">HIGH RISK • CRITICAL DANGER</string>
+
+    <!-- Headings -->
+    <string name="search_hint">Search 137+ Konkan beaches or sectors...</string>
+    <string name="live_ai_monitor">LIVE AI SURVEILLANCE</string>
+    <string name="critical_alerts">CRITICAL RIP CURRENT ALERTS</string>
+    <string name="konkan_beaches_directory">Konkan Coastal Stations</string>
+    <string name="forecast_title">Rip-Current Risk Forecast (1h, 2h, 3h Ahead)</string>
+    <string name="methodology_title">AI Research &amp; Methodology</string>
+    <string name="safety_guide_title">Rip Current Survival Guide</string>
+
+    <!-- Emergency Lifeline -->
+    <string name="emergency_sos">SOS EMERGENCY</string>
+    <string name="call_lifeguard">CALL LIFEGUARD / 112</string>
+    <string name="helpline_label">Coastal Emergency: 112 | Coast Guard: 1554</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_nav_dashboard"
+        android:title="Surveillance" />
+    <item
+        android:id="@+id/nav_beaches"
+        android:icon="@drawable/ic_nav_beach"
+        android:title="All Beaches" />
+    <item
+        android:id="@+id/nav_radar"
+        android:icon="@drawable/ic_nav_radar"
+        android:title="Rip Radar" />
+    <item
+        android:id="@+id/nav_safety"
+        android:icon="@drawable/ic_nav_safety"
+        android:title="Safety &amp; SOS" />
+</menu>
