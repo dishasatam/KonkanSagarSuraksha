@@ -1,94 +1,83 @@
 # Konkan Sagar Suraksha (कोंकण सागर सुरक्षा)
-### AI-Based Real-Time Rip Current Prediction & Early Warning System for Konkan Coast
+### Real-Time Rip Current Prediction, Coastal Telemetry & Safety System for Maharashtra's Konkan Coast
 
-![App Crest](app/src/main/res/drawable/app_logo.jpg)
+<p align="center">
+  <img src="app/src/main/res/drawable/app_logo.jpg" alt="Konkan Sagar Suraksha Crest" width="160" />
+</p>
 
-A production-grade, state-of-the-art Android Frontend Application built in **Java** using **Android Studio** for coastal safety and real-time rip current forecasting across Maharashtra's Konkan coastline (Palghar, Raigad, Ratnagiri, Sindhudurg).
-
----
-
-## 🌊 Key Features & UI/UX Highlights
-- **Stunning Marine Glassmorphism & 3D Aesthetics**: Layered deep ocean gradients (`#070F1E` to `#0A192F`), translucent acrylic card elevation, neon hazard indicators, and custom vector icons.
-- **Dynamic Real-Time Canvas `WaveView`**:
-  - Superimposed dual-harmonic sine waves drawn smoothly on Android Canvas at 60 FPS.
-  - Dynamically modulates wave height, speed, and color according to rip danger levels (Emerald green for Safe, Solar amber for Caution, Turbulent crimson red for Critical Hazard).
-- **Interactive Educational `RipCurrentDiagramView`**:
-  - Live animated visual diagram illustrating incoming waves, sandbars, feeder currents, the seaward rip neck, and the green dashed escape route (**"Swim Parallel to Shore"**).
-- **Pulsating Radar Surveillance (`PulseRadarView`)**:
-  - Real-time animated radar rings symbolizing live sensor ingestion and hydrodynamic pings.
-- **Comprehensive Beach Database**:
-  - Full catalog of **137+ beaches and sectors** across all 4 Konkan districts:
-    - **Palghar**: Arnala, Bordi, and all 8 offshore sectors.
-    - **Raigad**: Kashid, Alibag, Murud, Kihim, Nagaon, Revadanda, Kondvil, Awas, and all 27 sectors.
-    - **Ratnagiri**: Ganpatipule, Guhagar, Aare Ware, Bhatye, Malgund, Marine, Nandivade, Jaitapur, and all 25 sectors.
-    - **Sindhudurg**: Tarkarli, Malvan, Devgarh, Achra, Chiwla, Paradise, Bhogave, and all 16 sectors.
-- **Hourly Rip Prediction Engine (1h, 2h, 3h Ahead)**:
-  - Multi-horizon forecast tabs displaying predicted rip current velocity ($m/s$), tidal phase shifts, wave steepness ($H_s/L_0$), wave energy ($kJ/m^2$), and AI ensemble confidence.
-- **AI Research Methodology Pipeline (Figure 1)**:
-  - Interactive walkthrough of the 10-step AI pipeline:
-    1. Study Area & Beach Selection
-    2. Data Collection (Wave, Wind, Tide, Bathymetry)
-    3. Data Preprocessing
-    4. Feature Engineering (Steepness, Energy, Direction, Lags)
-    5. AI Model Ensemble (PINN, TFT, iTransformer, CatBoost, NGBoost)
-    6. Rip-Current Risk Prediction (1h, 2h, 3h Horizons)
-    7. 3-Tier Risk Classification (Low, Moderate, High)
-    8. Model Evaluation (F1-score 0.941, ROC-AUC 0.978)
-    9. Early Warning System (Alert cards, Siren, Lifeguard dashboard)
-    10. Beach Safety & Coastal Management
-- **Emergency Lifeline & SOS**:
-  - Instant one-tap dialer for National Emergency 112, Coast Guard 1554, and district coastal control stations.
+A real-time Android application built in **Java** for live coastal surveillance, hydrodynamic rip current risk assessment, GPS nearest-beach detection, and emergency SOS dispatch across **137 monitoring stations** along Maharashtra's Konkan coastline (**Palghar, Raigad, Ratnagiri, and Sindhudurg**).
 
 ---
 
-## 🚀 How to Open and Run in Android Studio
-
-1. **Launch Android Studio**:
-   - Open Android Studio (`D:\Android2026` or from your desktop/Start menu).
-2. **Open the Project**:
-   - Select **File -> Open...** (or click **Open** on the Welcome screen).
-   - Navigate to `D:\Rip Current` and click **OK**.
-3. **Gradle Sync**:
-   - Android Studio will automatically recognize `settings.gradle`, `app/build.gradle`, and the local SDK at `C:\Users\disha\AppData\Local\Android\Sdk`.
-   - Click **Sync Project with Gradle Files** if prompted.
-4. **Run the Application**:
-   - Connect an Android device with USB debugging enabled OR start an Android Emulator (Pixel 7 / 8 running Android 12, 13, or 14).
-   - Click the green **Run (Shift + F10)** button in the top toolbar.
+## Key Real-Time Features
+- **Live Open-Meteo Marine & Weather Telemetry (`MarineApiService.java`)**:
+  - Multi-coordinate batch synchronization across all **137 Konkan coastal stations**.
+  - Fetches live wave height ($H_s$), wave period ($T_p$), swell direction, ocean current velocity, sea-level tide curves (`sea_level_height_msl`), wind speed, and ambient temperature.
+  - Dynamically computes wave steepness, wave energy density ($kJ/m^2$), rip current velocity ($m/s$), 3-tier safety risk (`LOW`, `MODERATE`, `HIGH`), and `+1h`, `+2h`, `+3h` hourly forecasts.
+- **Live GPS Proximity & Nearby Beach Suggestions (`LocationHelper.java`)**:
+  - Uses Android `FUSED_PROVIDER` (API 31+), `NETWORK_PROVIDER`, and `GPS_PROVIDER` (with reverse-geocoding and automatic network fallback for unconfigured emulators) to detect your location.
+  - Displays your **Nearest Coastal Sector**, exact distance in km, live risk level, and **3 other nearby beaches** to check risk, plus a `📍 Nearest First` filter and Google Maps turn-by-turn directions.
+- **Persistent On-Device SQLite Cache (`BeachDbHelper.java`)**:
+  - Persists synced live ocean telemetry and multi-horizon forecasts locally in `konkan_sagar_suraksha.db` so cached observations load immediately on startup or offline.
+- **Reactive Hydrodynamic Radar & Rip Diagram (`PulseRadarView.java`, `RipCurrentDiagramView.java`)**:
+  - Pulsing radar rings and animated rip-current anatomy diagram dynamically adapt color, stroke width, and pulse speed to live rip velocity and risk level, with a live station switcher.
+- **Emergency Lifeline & Acoustic Rescue Siren (`SosEmergencyHelper.java`)**:
+  - One-tap emergency cards for **National Emergency (`112`)**, **Indian Coast Guard MRCC (`1554`)**, and **Emergency Medical Ambulance (`108`)**.
+  - Broadcasts live GPS coordinates & Google Maps pin via SMS/WhatsApp and triggers a pulsing beach rescue alarm + vibration alert.
+- **Configurable Danger Notifications (`RipAlertNotificationHelper.java`, `AlertSettingsActivity.java`)**:
+  - Dispatches real-time rip current danger alerts filtered by risk threshold (`High Only`, `Moderate & High`, `All`) and monitored Konkan districts.
 
 ---
 
-## 📁 Project Directory Structure
-```
-D:\Rip Current\
+## How to Clone & Run in Android Studio
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/dishasatam/KonkanSagarSuraksha.git
+   ```
+2. **Open in Android Studio**:
+   - Select **File → Open...** and choose the cloned `KonkanSagarSuraksha` folder.
+   - Allow Android Studio to sync Gradle and create `local.properties` for your local Android SDK.
+3. **Run on Phone or Emulator**:
+   - Connect an Android device (minSdk 24 / targetSdk 34) with USB debugging enabled or launch an Android Emulator.
+   - Click **Run (`Shift + F10`)** and allow Location & Notification permissions.
+
+---
+
+## Project Structure
+```text
+KonkanSagarSuraksha/
 ├── app/
-│   ├── build.gradle                          # Dependencies (Material3, CardView, ConstraintLayout)
-│   ├── src/main/
-│   │   ├── AndroidManifest.xml               # Activities, Permissions, and App Icon configuration
-│   │   ├── java/com/konkan/sagarsuraksha/
-│   │   │   ├── model/
-│   │   │   │   ├── Beach.java                # Beach hydrodynamic entity & metrics
-│   │   │   │   └── PredictionForecast.java   # 1h, 2h, 3h forecast model
-│   │   │   ├── data/
-│   │   │   │   └── BeachDatabase.java        # 137+ Konkan beaches & hydrodynamic dataset
-│   │   │   ├── ui/
-│   │   │   │   ├── WaveView.java             # Dynamic real-time dual-sine wave canvas
-│   │   │   │   ├── PulseRadarView.java       # Real-time AI scanning radar rings
-│   │   │   │   └── RipCurrentDiagramView.java# Interactive rip anatomy & escape path
-│   │   │   ├── adapter/
-│   │   │   │   ├── BeachAdapter.java         # 3D glassmorphic card list adapter
-│   │   │   │   └── AlertCarouselAdapter.java # Horizontal high-priority alert carousel
-│   │   │   ├── SplashActivity.java           # Animated splash launch screen
-│   │   │   ├── MainActivity.java             # Main surveillance dashboard & district filters
-│   │   │   ├── BeachDetailActivity.java      # 1h-3h prediction & AI ensemble diagnostics
-│   │   │   ├── SafetyGuideActivity.java      # Survival guide & coastal emergency numbers
-│   │   │   └── MethodologyActivity.java      # Figure 1 technical methodology screen
-│   │   └── res/
-│   │       ├── drawable/                     # App logo, flowchart, glass cards, risk pills
-│   │       ├── layout/                       # All XML layout files
-│   │       ├── anim/                         # Fade, pulse, and slide transitions
-│   │       └── values/                       # Colors, strings, and dark ocean theme
-├── build.gradle                              # Root gradle configuration
-├── settings.gradle                           # Project settings
-├── gradle.properties                         # AndroidX & JVM tuning
-└── local.properties                          # Configured SDK pointer
+│   ├── build.gradle
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/konkan/sagarsuraksha/
+│       │   ├── model/
+│       │   │   ├── Beach.java
+│       │   │   └── PredictionForecast.java
+│       │   ├── data/
+│       │   │   ├── AlertPreferences.java
+│       │   │   ├── BeachDatabase.java
+│       │   │   ├── BeachDbHelper.java
+│       │   │   ├── LocationHelper.java
+│       │   │   ├── MarineApiService.java
+│       │   │   └── SosEmergencyHelper.java
+│       │   ├── ui/
+│       │   │   ├── PulseRadarView.java
+│       │   │   ├── RipCurrentDiagramView.java
+│       │   │   └── WaveView.java
+│       │   ├── adapter/
+│       │   │   ├── AlertCarouselAdapter.java
+│       │   │   └── BeachAdapter.java
+│       │   ├── SplashActivity.java
+│       │   ├── MainActivity.java
+│       │   ├── BeachDetailActivity.java
+│       │   ├── AlertSettingsActivity.java
+│       │   ├── RipAlertNotificationHelper.java
+│       │   ├── SafetyGuideActivity.java
+│       │   └── MethodologyActivity.java
+│       └── res/
+├── build.gradle
+├── settings.gradle
+└── gradle.properties
 ```
