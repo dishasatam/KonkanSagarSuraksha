@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konkan Sagar Suraksha — Live Coastal Rip-Current &amp; Ocean Safety</title>
+  <link rel="icon" type="image/jpeg" href="app/src/main/res/drawable/app_logo.jpg" />
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --border: #dce7f0;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --cyan: #0284c7;
+      --cyan-soft: #e0f2fe;
+      --low: #16a34a;
+      --low-bg: #dcfce7;
+      --low-bd: #86efac;
+      --mod: #d97706;
+      --mod-bg: #fef3c7;
+      --mod-bd: #fcd34d;
+      --high: #dc2626;
+      --high-bg: #fee2e2;
+      --high-bd: #fca5a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #e6f2fa 0%, var(--bg) 260px);
+      color: var(--navy);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--cyan);
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .live-sub {
+      font-size: 11px; font-weight: 700; color: var(--cyan);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--low);
+      display: inline-block; animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15); }
+    .btn-primary { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+    .btn-sos { background: var(--high); color: #fff; border-color: var(--high); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .eyebrow { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.04em; text-transform: uppercase; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .pill-low { background: var(--low-bg); color: var(--low); border-color: var(--low-bd); }
+    .pill-mod { background: var(--mod-bg); color: var(--mod); border-color: var(--mod-bd); }
+    .pill-high { background: var(--high-bg); color: var(--high); border-color: var(--high-bd); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat-box {
+      border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer;
+      border: 1px solid transparent; transition: 0.15s;
+    }
+    .stat-box:hover { transform: translateY(-2px); }
+    .stat-num { font-size: 24px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; font-weight: 700; }
+
+    .nearby-list { margin-top: 12px; display: grid; gap: 8px; }
+    .nearby-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
+      background: #f8fafc; cursor: pointer;
+    }
+    .nearby-item:hover { border-color: var(--cyan); background: #f0f9ff; }
+    .nearby-name { font-size: 13px; font-weight: 700; }
+    .nearby-meta { font-size: 11px; color: var(--muted); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border); font-size: 13px; outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--slate);
+    }
+    .chip.active { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+
+    .beach-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px; margin-top: 14px;
+    }
+    .beach-card {
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      background: #fff; cursor: pointer; display: grid; gap: 10px;
+      transition: 0.15s;
+    }
+    .beach-card:hover { border-color: var(--cyan); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #f8fafc; padding: 8px; border-radius: 10px; }
+    .metric-lbl { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .metric-val { font-size: 13px; font-weight: 800; color: var(--navy); }
+
+    .sos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sos-card {
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc;
+    }
+
+    dialog {
+      margin: auto; border: none; border-radius: 20px; max-width: 520px; width: 92%;
+      padding: 20px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    footer { text-align: center; padding: 24px 16px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="app/src/main/res/drawable/app_logo.jpg" alt="Konkan Sagar Suraksha Logo" />
+      <div>
+        <h1>Konkan Sagar Suraksha</h1>
+        <div class="live-sub"><span class="dot"></span> <span id="headerStatus">SYNCING LIVE OPEN-METEO TELEMETRY • 137 STATIONS</span></div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="syncAllLive()">🌊 Sync Live Data</button>
+      <button class="btn" onclick="detectLocation()">📍 My Location</button>
+      <a class="btn" href="https://github.com/dishasatam/KonkanSagarSuraksha" target="_blank" rel="noopener">💻 Android Source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid-2">
+    <!-- Nearest Coastal Sector Card -->
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="eyebrow">📍 Nearest Coastal Sector</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span id="nearestRiskPill" class="pill pill-low">DETECTING</span>
+          <select id="cityPicker" class="btn" style="padding:4px 8px; font-size:11px;" onchange="selectPresetCity(this.value)">
+            <option value="">Adjust City...</option>
+            <option value="16.0130,73.6889,Kudal (Sindhudurg)">Kudal (Sindhudurg)</option>
+            <option value="16.0590,73.4650,Malvan / Tarkarli">Malvan / Tarkarli</option>
+            <option value="15.8600,73.6300,Vengurla">Vengurla</option>
+            <option value="16.9902,73.3120,Ratnagiri">Ratnagiri</option>
+            <option value="17.1440,73.2650,Ganpatipule">Ganpatipule</option>
+            <option value="18.6414,72.8722,Alibag (Raigad)">Alibag (Raigad)</option>
+            <option value="18.9220,72.8347,Mumbai">Mumbai</option>
+            <option value="18.5204,73.8567,Pune">Pune</option>
+            <option value="19.6967,72.7656,Palghar">Palghar</option>
+          </select>
+        </div>
+      </div>
+      <div id="userLocLabel" style="font-size:12px; color:var(--muted); margin-top:6px;">Detecting your location...</div>
+      <h2 id="nearestName" style="font-size:19px; margin-top:6px;">Scanning Konkan beaches...</h2>
+      <div id="nearestMeta" style="font-size:13px; color:var(--slate); margin-top:4px;">Connecting to Open-Meteo marine buoys...</div>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button id="btnNearestDetails" class="btn btn-primary">📊 View Diagnostics</button>
+        <a id="btnNearestMap" class="btn" target="_blank" rel="noopener">🧭 Open in Maps</a>
+      </div>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+        <div class="eyebrow" style="font-size:10px;">Other Nearby Beaches to Check Risk</div>
+        <div id="nearbyList" class="nearby-list"></div>
+      </div>
+    </section>
+
+    <!-- Coastline Status + Swell Summary Card -->
+    <section class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="eyebrow">Maharashtra Coastline Status</div>
+            <div style="font-size:13px; color:var(--slate);">Live Hydrodynamic Ingestion (137 Stations)</div>
+          </div>
+          <span id="liveBadge" class="pill pill-low">● SYNCING</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box pill-high" onclick="filterByRisk('HIGH')">
+            <div id="cntHigh" class="stat-num">0</div>
+            <div class="stat-lbl">High Danger</div>
+          </div>
+          <div class="stat-box pill-mod" onclick="filterByRisk('MODERATE')">
+            <div id="cntMod" class="stat-num">0</div>
+            <div class="stat-lbl">Moderate</div>
+          </div>
+          <div class="stat-box pill-low" onclick="filterByRisk('LOW')">
+            <div id="cntLow" class="stat-num">0</div>
+            <div class="stat-lbl">Safe Swims</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="eyebrow" style="margin-bottom:8px;">🌊 Live Ocean Swell Telemetry</div>
+        <div class="metrics">
+          <div>
+            <div class="metric-lbl">Wave Hs</div>
+            <div id="swellWave" class="metric-val">-- m</div>
+          </div>
+          <div>
+            <div class="metric-lbl">Tide State</div>
+            <div id="swellTide" class="metric-val">--</div>
+          </div>
+          <div>
+            <div class="metric-lbl">Swell Dir</div>
+            <div id="swellDir" class="metric-val">--</div>
+          </div>
+        </div>
+        <div id="coastBanner" class="pill pill-low" style="width:100%; justify-content:center; margin-top:10px; padding:8px; border-radius:12px;">
+          ⏳ Syncing live Arabian Sea conditions...
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Beaches Directory -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <div class="eyebrow">Konkan Coastal Surveillance Directory</div>
+        <h2 style="font-size:18px;">All 137 Monitored Beaches &amp; Sectors</h2>
+      </div>
+      <span id="matchCount" style="font-size:12px; font-weight:700; color:var(--cyan);">Showing 137 stations</span>
+    </div>
+
+    <div class="controls">
+      <input id="searchBox" class="search-input" type="search" placeholder="Search beach or district (e.g., Tarkarli, Ganpatipule, Kashid, Alibag)..." oninput="renderBeaches()" />
+      <button id="btnSortNearest" class="btn" onclick="toggleNearestSort()">📍 Nearest First</button>
+    </div>
+
+    <div class="chip-bar" id="districtChips">
+      <button class="chip active" onclick="setDistrict('All', this)">All (137)</button>
+      <button class="chip" onclick="setDistrict('Palghar', this)">Palghar (10)</button>
+      <button class="chip" onclick="setDistrict('Raigad', this)">Raigad (36)</button>
+      <button class="chip" onclick="setDistrict('Ratnagiri', this)">Ratnagiri (46)</button>
+      <button class="chip" onclick="setDistrict('Sindhudurg', this)">Sindhudurg (45)</button>
+    </div>
+
+    <div class="chip-bar" id="riskChips">
+      <button class="chip active" onclick="setRisk('All', this)">All Risks</button>
+      <button class="chip" onclick="setRisk('HIGH', this)">🔴 High Danger</button>
+      <button class="chip" onclick="setRisk('MODERATE', this)">🟡 Moderate</button>
+      <button class="chip" onclick="setRisk('LOW', this)">🟢 Safe Swims</button>
+    </div>
+
+    <div id="beachGrid" class="beach-grid"></div>
+  </section>
+
+  <!-- Emergency SOS & Survival Rules -->
+  <section class="card">
+    <div class="eyebrow" style="color:var(--high);">Coastal Emergency Lifeline</div>
+    <h2 style="font-size:18px; margin-top:2px;">Immediate Emergency Contacts &amp; Rip-Current Survival</h2>
+    <div class="sos-grid">
+      <div class="sos-card">
+        <div>
+          <div style="font-weight:800; font-size:14px;">🚨 National Emergency Helpline</div>
+          <div style="font-size:11px; color:var(--muted);">Police • Coastal Disaster Control • 24x7</div>
+        </div>
+        <a class="btn btn-sos" href="tel:112">DIAL 112</a>
+      </div>
+      <div class="sos-card">
+        <div>
+          <div style="font-weight:800; font-size:14px;">⚓ Indian Coast Guard MRCC</div>
+          <div style="font-size:11px; color:var(--muted);">Maritime Rescue Coordination Center</div>
+        </div>
+        <a class="btn btn-primary" href="tel:1554">DIAL 1554</a>
+      </div>
+      <div class="sos-card">
+        <div>
+          <div style="font-weight:800; font-size:14px;">➕ Emergency Medical Ambulance</div>
+          <div style="font-size:11px; color:var(--muted);">Maharashtra Coastal Rapid Response</div>
+        </div>
+        <a class="btn btn-primary" style="background:var(--low); border-color:var(--low);" href="tel:108">DIAL 108</a>
+      </div>
+    </div>
+    <div style="margin-top:14px; font-size:12px; color:var(--slate); display:grid; gap:6px; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border);">
+      <div><strong style="color:var(--high);">1. Never Fight the Current:</strong> A rip current moves seaward without pulling you under; swimming straight against it causes exhaustion.</div>
+      <div><strong style="color:var(--low);">2. Swim Parallel to Shore:</strong> Swim sideways along the beach line out of the narrow rip neck, then return with incoming waves.</div>
+      <div><strong style="color:var(--mod);">3. Float &amp; Signal:</strong> Turn onto your back to conserve energy and raise one arm to alert lifeguards.</div>
+    </div>
+  </section>
+</main>
+
+<dialog id="detailDialog">
+  <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+    <div>
+      <div id="dlgDistrict" class="eyebrow">District</div>
+      <h2 id="dlgName" style="font-size:20px; margin-top:2px;">Beach Name</h2>
+    </div>
+    <button class="btn" onclick="document.getElementById('detailDialog').close()">✕</button>
+  </div>
+  <div style="margin-top:10px;">
+    <span id="dlgRisk" class="pill pill-low">LOW RISK</span>
+  </div>
+  <p id="dlgTip" style="margin-top:10px; font-size:13px; color:var(--slate);"></p>
+  <div class="metrics" style="margin-top:12px;">
+    <div><div class="metric-lbl">Wave Height</div><div id="dlgWave" class="metric-val">--</div></div>
+    <div><div class="metric-lbl">Wave Period</div><div id="dlgPeriod" class="metric-val">--</div></div>
+    <div><div class="metric-lbl">Rip Velocity</div><div id="dlgRip" class="metric-val">--</div></div>
+    <div><div class="metric-lbl">Wind Speed</div><div id="dlgWind" class="metric-val">--</div></div>
+    <div><div class="metric-lbl">Sea Temp</div><div id="dlgTemp" class="metric-val">--</div></div>
+    <div><div class="metric-lbl">Tide MSL</div><div id="dlgTide" class="metric-val">--</div></div>
+  </div>
+  <div style="margin-top:14px;">
+    <div class="eyebrow" style="margin-bottom:6px;">+1h / +2h / +3h Live Forecast</div>
+    <div id="dlgForecasts" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;"></div>
+  </div>
+  <div style="display:flex; gap:8px; margin-top:16px; justify-content:flex-end;">
+    <a id="dlgMap" class="btn btn-primary" target="_blank" rel="noopener">🧭 Open in Google Maps</a>
+  </div>
+</dialog>
+
+<footer>
+  Konkan Sagar Suraksha • Powered by live Open-Meteo Marine &amp; Weather Telemetry •
+  <a href="https://github.com/dishasatam/KonkanSagarSuraksha" target="_blank" rel="noopener">GitHub Repository</a>
+</footer>
+
+<script>
+const RAW_STATIONS = [
+  ["Palghar","Arnala Beach",19.4526,72.7483],["Palghar","Bordi Beach",20.1064,72.7302],
+  ["Palghar","Near Arnala Beach - Sector 01",19.4580,72.7490],["Palghar","Near Arnala Beach - Sector 02",19.4620,72.7501],
+  ["Palghar","Near Arnala Beach - Sector 03",19.4680,72.7512],["Palghar","Near Arnala Beach - Sector 04",19.4720,72.7525],
+  ["Palghar","Near Bordi Beach - Sector 01",20.1120,72.7320],["Palghar","Near Bordi Beach - Sector 02",20.1190,72.7340],
+  ["Palghar","Near Arnala Beach - Sector 05",19.4770,72.7538],["Palghar","Near Arnala Beach - Sector 06",19.4820,72.7550],
+  ["Raigad","Kihim Beach",18.7230,72.8710],["Raigad","Awas Beach",18.7610,72.8550],
+  ["Raigad","Alibag Beach",18.6414,72.8722],["Raigad","Akshi Beach",18.6010,72.8830],
+  ["Raigad","Nagaon Beach",18.5710,72.8940],["Raigad","Revadanda Beach",18.5280,72.9150],
+  ["Raigad","Near Kondvil Beach - Sector 01",18.4910,72.9300],["Raigad","Near Kondvil Beach - Sector 02",18.4850,72.9340],
+  ["Raigad","Murud Beach",18.3300,72.9600],["Raigad","Near Kondvil Beach - Sector 03",18.4790,72.9380],
+  ["Raigad","Near Murud Beach - Sector 01",18.3240,72.9630],["Raigad","Kashid Beach",18.4380,72.9060],
+  ["Raigad","Near Kashid Beach - Sector 01",18.4440,72.9080],["Raigad","Near Kashid Beach - Sector 02",18.4500,72.9100],
+  ["Raigad","Near Kashid Beach - Sector 03",18.4560,72.9120],["Raigad","Near Alibag Beach - Sector 01",18.6470,72.8740],
+  ["Raigad","Near Alibag Beach - Sector 02",18.6530,72.8760],["Raigad","Near Kondvil Beach - Sector 04",18.4720,72.9410],
+  ["Raigad","Near Kondvil Beach - Sector 05",18.4660,72.9440],["Raigad","Near Kondvil Beach - Sector 06",18.4600,72.9470],
+  ["Raigad","Near Kondvil Beach - Sector 07",18.4540,72.9500],["Raigad","Near Kashid Beach - Sector 04",18.4620,72.9140],
+  ["Raigad","Near Awas Beach - Sector 01",18.7660,72.8570],["Raigad","Near Awas Beach - Sector 02",18.7720,72.8590],
+  ["Raigad","Near Awas Beach - Sector 03",18.7780,72.8610],["Raigad","Near Awas Beach - Sector 04",18.7840,72.8630],
+  ["Raigad","Near Awas Beach - Sector 05",18.7900,72.8650],["Raigad","Near Awas Beach - Sector 06",18.7960,72.8670],
+  ["Raigad","Near Murud Beach - Sector 02",18.3180,72.9660],["Raigad","Near Murud Beach - Sector 03",18.3120,72.9690],
+  ["Raigad","Near Murud Beach - Sector 04",18.3060,72.9720],["Raigad","Near Murud Beach - Sector 05",18.3000,72.9750],
+  ["Raigad","Near Murud Beach - Sector 06",18.2940,72.9780],["Raigad","Near Revadanda Beach - Sector 01",18.5220,72.9180],
+  ["Raigad","Near Kondvil Beach - Sector 08",18.4480,72.9530],["Raigad","Kondvil Beach",18.4420,72.9560],
+  ["Ratnagiri","Near Guhagar Beach - Sector 01",17.4910,73.1900],["Ratnagiri","Marine Beach",16.9850,73.2840],
+  ["Ratnagiri","Guhagar Beach",17.4850,73.1950],["Ratnagiri","Near Mervi Beach - Sector 01",17.0520,73.2680],
+  ["Ratnagiri","Near Mervi Beach - Sector 02",17.0580,73.2700],["Ratnagiri","Bhatye Beach",16.9740,73.2920],
+  ["Ratnagiri","Nandivade Beach",17.1350,73.2250],["Ratnagiri","Near Nandivade Beach - Sector 01",17.1410,73.2270],
+  ["Ratnagiri","Near Ganpatipule Beach - Sector 01",17.1490,73.2620],["Ratnagiri","Near Nandivade Beach - Sector 02",17.1470,73.2290],
+  ["Ratnagiri","Near Nandivade Beach - Sector 03",17.1530,73.2310],["Ratnagiri","Near Malgund Beach - Sector 01",17.1680,73.2590],
+  ["Ratnagiri","Malgund Beach",17.1620,73.2570],["Ratnagiri","Near Nandivade Beach - Sector 04",17.1590,73.2330],
+  ["Ratnagiri","Near Wayangani Beach - Sector 01",16.9150,73.3100],["Ratnagiri","Wayangani Beach",16.9100,73.3080],
+  ["Ratnagiri","Guhagar Beach (South)",17.4780,73.1960],["Ratnagiri","Near Nandivade Beach - Sector 05",17.1650,73.2350],
+  ["Ratnagiri","Near Nandivade Beach - Sector 06",17.1710,73.2370],["Ratnagiri","Near Nandivade Beach - Sector 07",17.1770,73.2390],
+  ["Ratnagiri","Near Guhagar Beach - Sector 02",17.4790,73.1970],["Ratnagiri","Near Guhagar Beach - Sector 03",17.4730,73.1990],
+  ["Ratnagiri","Near Guhagar Beach - Sector 04",17.4670,73.2010],["Ratnagiri","Madban Beach",16.6120,73.3450],
+  ["Ratnagiri","Ranpar Beach",16.8920,73.3180],["Ratnagiri","Aare Ware Beach",17.0850,73.2680],
+  ["Ratnagiri","Near Marine Beach - Sector 01",16.9910,73.2860],["Ratnagiri","Near Marine Beach - Sector 02",16.9970,73.2880],
+  ["Ratnagiri","Ganpatipule Beach",17.1440,73.2650],["Ratnagiri","Near Ganpatipule Beach - Sector 02",17.1380,73.2670],
+  ["Ratnagiri","JAITAPUR AND KUVESHI BEACH",16.5920,73.3520],["Ratnagiri","BCH NEAR AMBOLGAD",16.5780,73.3590],
+  ["Ratnagiri","VAITHAY BEACH",16.8200,73.3280],["Ratnagiri","GAVKHADI BEACH",16.8120,73.3320],
+  ["Ratnagiri","Near Mervi Beach - Sector 03",17.0640,73.2720],["Ratnagiri","Near Marine Beach - Sector 03",17.0030,73.2900],
+  ["Ratnagiri","Zanzavat Beach",17.2100,73.2200],["Ratnagiri","Near Aare Ware Beach - Sector 01",17.0910,73.2700],
+  ["Ratnagiri","Near VAITHAY BEACH - Sector 01",16.8260,73.3300],["Ratnagiri","Bandwadi Beach",17.0250,73.2800],
+  ["Ratnagiri","Near Ganpatipule Beach - Sector 03",17.1320,73.2690],["Ratnagiri","Mandavi Beach",16.9890,73.2780],
+  ["Ratnagiri","Devghali Beach",16.6340,73.3400],["Ratnagiri","Mervi Beach",17.0460,73.2660],
+  ["Ratnagiri","Kurli Beach",16.8500,73.3240],["Ratnagiri","Anjanvel Beach",17.5300,73.1800],
+  ["Ratnagiri","Near Mandavi Beach - Sector 01",16.9950,73.2800],
+  ["Sindhudurg","ACHRA BEACH",16.2160,73.4420],["Sindhudurg","Tondavali-Talashil Beach",16.1420,73.4680],
+  ["Sindhudurg","Chiwla Beach",16.0590,73.4650],["Sindhudurg","KOLAMB BEACH, MALVAN",16.0720,73.4610],
+  ["Sindhudurg","TALASHIL BEACH",16.1360,73.4700],["Sindhudurg","Near ACHRA BEACH - Sector 01",16.2220,73.4440],
+  ["Sindhudurg","Apaiwadi Beach",16.1850,73.4530],["Sindhudurg","Keundla Beach",16.1950,73.4500],
+  ["Sindhudurg","Munage beach",16.2640,73.4280],["Sindhudurg","Dagarewadi Beach",16.2750,73.4240],
+  ["Sindhudurg","Tambaldegh Beach",16.2900,73.4180],["Sindhudurg","Dhamale Beach",16.3100,73.4110],
+  ["Sindhudurg","Beach Near Vijaydurg",16.5540,73.3320],["Sindhudurg","Beach Near Vijaydurg (North)",16.5560,73.3340],
+  ["Sindhudurg","GIRYE MINI BEACH",16.5380,73.3380],["Sindhudurg","Beach Near Vijaydurg (South)",16.5580,73.3360],
+  ["Sindhudurg","KUNKESHWAR BEACH",16.3350,73.3980],["Sindhudurg","Tarkarli beach",15.9960,73.4890],
+  ["Sindhudurg","Paradise Beach",15.7360,73.6640],["Sindhudurg","Near Bhogave/Kolwel Beach - Sector 01",15.9680,73.5120],
+  ["Sindhudurg","Near Tarkarli beach - Sector 01",16.0020,73.4870],["Sindhudurg","Near Paradise Beach - Sector 01",15.7420,73.6660],
+  ["Sindhudurg","Aravali beach",15.8200,73.6100],["Sindhudurg","Mochemad Beach",15.7950,73.6280],
+  ["Sindhudurg","Vengurla Beach",15.8600,73.6300],["Sindhudurg","Kondura Beach",15.8750,73.6180],
+  ["Sindhudurg","Ubhdanda Beach",15.8850,73.6100],["Sindhudurg","Kalavi Beach",15.9000,73.5950],
+  ["Sindhudurg","Khavane Beach",15.9200,73.5700],["Sindhudurg","MITH MUMBAREEY BEACH",16.3750,73.3850],
+  ["Sindhudurg","KOHL BEACH",16.3880,73.3800],["Sindhudurg","TARUMUMBARI BEACH",16.4100,73.3720],
+  ["Sindhudurg","Devgarh Beach",16.3780,73.3760],["Sindhudurg","PHANSE BEACH",16.4350,73.3650],
+  ["Sindhudurg","PADAVANE BEACH",16.4520,73.3580],["Sindhudurg","SURUCHI BEACH",16.4700,73.3500],
+  ["Sindhudurg","Tarkarli beach (South)",16.0080,73.4850],["Sindhudurg","Near Chiwla Beach - Sector 01",16.0650,73.4630],
+  ["Sindhudurg","Near Tambaldegh Beach - Sector 01",16.2960,73.4160],["Sindhudurg","Near Apaiwadi Beach - Sector 01",16.1910,73.4510],
+  ["Sindhudurg","Near Paradise Beach - Sector 02",15.7480,73.6680],["Sindhudurg","Near Paradise Beach - Sector 03",15.7540,73.6700],
+  ["Sindhudurg","Near Bhogave/Kolwel Beach - Sector 02",15.9740,73.5100],["Sindhudurg","Bhogave/Kolwel Beach",15.9620,73.5150]
+];
+
+const beaches = RAW_STATIONS.map((s, idx) => ({
+  id: "B_" + (idx + 1),
+  district: s[0],
+  name: s[1],
+  lat: s[2],
+  lon: s[3],
+  waveH: 0.5,
+  waveP: 6.0,
+  waveDir: "W (270°)",
+  ripVel: 0.6,
+  windSpeed: 10.0,
+  temp: 27.0,
+  tide: "Steady Tide",
+  risk: "LOW",
+  tip: "GREEN FLAG: Syncing live coastal conditions...",
+  distKm: null,
+  forecasts: []
+}));
+
+let districtFilter = "All";
+let riskFilter = "All";
+let sortNearest = false;
+let userCoords = null;
+
+function degToCompass(deg) {
+  const dirs = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  return dirs[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16] + " (" + Math.round(deg) + "°)";
+}
+
+function calcRip(waveH, waveP, windSpeed, oceanKmh) {
+  const wf = 1 + Math.max(0, windSpeed) / 50;
+  const pf = Math.min(1.4, Math.max(0.8, (waveP || 6) / 8));
+  const waveRip = 0.32 * Math.sqrt(9.81 * Math.max(0.1, waveH)) * wf * pf;
+  const occ = Math.max(0, oceanKmh || 0) / 3.6;
+  return Math.round((waveRip + occ * 0.25) * 10) / 10;
+}
+
+function classify(rip, h, wind) {
+  if (rip >= 1.6 || h >= 2.0 || wind >= 32) return "HIGH";
+  if (rip >= 0.8 || h >= 1.1 || wind >= 20) return "MODERATE";
+  return "LOW";
+}
+
+function pillClass(risk) {
+  return risk === "HIGH" ? "pill-high" : (risk === "MODERATE" ? "pill-mod" : "pill-low");
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+}
+
+async function syncAllLive() {
+  document.getElementById("liveBadge").textContent = "● SYNCING...";
+  const batchSize = 35;
+  let synced = 0;
+
+  for (let i = 0; i < beaches.length; i += batchSize) {
+    const chunk = beaches.slice(i, i + batchSize);
+    const lats = chunk.map(b => b.lat.toFixed(4)).join(",");
+    const lons = chunk.map(b => b.lon.toFixed(4)).join(",");
+
+    try {
+      const mUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${lats}&longitude=${lons}&current=wave_height,wave_direction,wave_period,ocean_current_velocity,sea_level_height_msl&hourly=wave_height,wave_period,sea_level_height_msl&timezone=auto&forecast_days=2`;
+      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,wind_speed_10m&timezone=auto`;
+      const [mRes, wRes] = await Promise.all([fetch(mUrl), fetch(wUrl)]);
+      let mArr = await mRes.json();
+      let wArr = await wRes.json();
+      if (!Array.isArray(mArr)) mArr = [mArr];
+      if (!Array.isArray(wArr)) wArr = [wArr];
+
+      chunk.forEach((b, idx) => {
+        const m = mArr[idx];
+        const w = wArr[idx];
+        if (!m || !m.current) return;
+        const c = m.current;
+        const wc = w && w.current ? w.current : {};
+
+        const waveH = c.wave_height ?? b.waveH;
+        const waveP = Math.max(3.5, c.wave_period ?? b.waveP);
+        const waveDir = c.wave_direction ?? 270;
+        const oceanKmh = c.ocean_current_velocity ?? 0;
+        const msl = c.sea_level_height_msl ?? 0;
+        const wind = wc.wind_speed_10m ?? 10;
+        const temp = wc.temperature_2m ?? 27;
+
+        const rip = calcRip(waveH, waveP, wind, oceanKmh);
+        const risk = classify(rip, waveH, wind);
+
+        let curIdx = 0;
+        if (c.time && m.hourly && m.hourly.time) {
+          const pref = c.time.slice(0, 13);
+          const found = m.hourly.time.findIndex(t => t.startsWith(pref));
+          if (found >= 0) curIdx = found;
+        }
+        const mslArr = (m.hourly && m.hourly.sea_level_height_msl) || [];
+        const mNow = mslArr[curIdx] ?? msl;
+        const mNext = mslArr[curIdx + 1] ?? mNow;
+        const diff = mNext - mNow;
+        const tide = diff > 0.08 ? `Rising Flood (${mNow.toFixed(2)}m)`
+                  : diff < -0.08 ? `Falling Ebb (${mNow.toFixed(2)}m)`
+                  : (mNow >= 0.3 ? `High Slack (${mNow.toFixed(2)}m)` : `Low Slack (${mNow.toFixed(2)}m)`);
+
+        b.waveH = Math.round(waveH * 10) / 10;
+        b.waveP = Math.round(waveP * 10) / 10;
+        b.waveDir = degToCompass(waveDir);
+        b.windSpeed = Math.round(wind * 10) / 10;
+        b.temp = Math.round(temp * 10) / 10;
+        b.ripVel = rip;
+        b.risk = risk;
+        b.tide = tide;
+        b.tip = risk === "HIGH"
+          ? "STRICT RED FLAG: Strong seaward rip current & high wave surge. Avoid entering water."
+          : risk === "MODERATE"
+          ? "YELLOW FLAG: Moderate rip cells near sandbars. Swim only near lifeguards."
+          : "GREEN FLAG: Calm coastal hydrodynamics. Safe for shallow supervised recreation.";
+
+        b.forecasts = [1, 2, 3].map(h => {
+          const ti = curIdx + h;
+          const fh = (m.hourly?.wave_height?.[ti]) ?? waveH;
+          const fp = (m.hourly?.wave_period?.[ti]) ?? waveP;
+          const fr = calcRip(fh, fp, wind, oceanKmh);
+          return { h, waveH: Math.round(fh * 10) / 10, rip: fr, risk: classify(fr, fh, wind) };
+        });
+        synced++;
+      });
+    } catch (e) {
+      console.error("Batch sync error", e);
+    }
+  }
+
+  document.getElementById("liveBadge").textContent = synced > 0 ? "● LIVE" : "⚪ CACHED";
+  document.getElementById("headerStatus").textContent = `LIVE OPEN-METEO TELEMETRY • ${beaches.length} STATIONS`;
+  updateSummary();
+  renderNearest();
+  renderBeaches();
+}
+
+function updateSummary() {
+  const high = beaches.filter(b => b.risk === "HIGH").length;
+  const mod = beaches.filter(b => b.risk === "MODERATE").length;
+  const low = beaches.length - high - mod;
+  document.getElementById("cntHigh").textContent = high;
+  document.getElementById("cntMod").textContent = mod;
+  document.getElementById("cntLow").textContent = low;
+
+  const ref = getNearestBeach() || beaches[0];
+  document.getElementById("swellWave").textContent = ref.waveH.toFixed(1) + " m";
+  document.getElementById("swellTide").textContent = ref.tide;
+  document.getElementById("swellDir").textContent = ref.waveDir;
+
+  const banner = document.getElementById("coastBanner");
+  if (high > 0) {
+    banner.className = "pill pill-high";
+    banner.textContent = `⚠️ ${high} HIGH-RISK zones active across Konkan coast`;
+  } else if (mod > 0) {
+    banner.className = "pill pill-mod";
+    banner.textContent = `🟡 ${mod} MODERATE caution zones active • ${ref.name} (${ref.waveH} m)`;
+  } else {
+    banner.className = "pill pill-low";
+    banner.textContent = `🟢 Calm sea conditions across Konkan coast (${ref.waveH} m swell)`;
+  }
+}
+
+function applyCoords(lat, lon, label) {
+  userCoords = { lat, lon, label };
+  beaches.forEach(b => { b.distKm = haversine(lat, lon, b.lat, b.lon); });
+  document.getElementById("userLocLabel").textContent = `📍 Your Location: ${label}`;
+  renderNearest();
+  updateSummary();
+  renderBeaches();
+}
+
+function getNearestBeach() {
+  if (!userCoords) return beaches[0];
+  return [...beaches].sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999))[0];
+}
+
+function renderNearest() {
+  const nearest = getNearestBeach();
+  if (!nearest) return;
+  document.getElementById("nearestName").textContent = `${nearest.name} (${nearest.district})`;
+  const distTxt = nearest.distKm != null ? `${nearest.distKm} km away • ` : "";
+  document.getElementById("nearestMeta").textContent =
+    `📍 ${distTxt}Waves: ${nearest.waveH} m • Rip: ${nearest.ripVel} m/s (${nearest.tide})`;
+
+  const pill = document.getElementById("nearestRiskPill");
+  pill.className = "pill " + pillClass(nearest.risk);
+  pill.textContent = nearest.risk + " RISK";
+
+  document.getElementById("btnNearestDetails").onclick = () => openDetail(nearest);
+  document.getElementById("btnNearestMap").href = `https://www.google.com/maps/search/?api=1&query=${nearest.lat},${nearest.lon}`;
+
+  const sorted = [...beaches]
+    .filter(b => b.id !== nearest.id)
+    .sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999));
+
+  const seen = new Set([nearest.name.replace(/^Near /i, "").split(" - ")[0].toLowerCase()]);
+  const suggestions = [];
+  for (const b of sorted) {
+    const base = b.name.replace(/^Near /i, "").split(" - ")[0].toLowerCase();
+    if (!seen.has(base)) {
+      seen.add(base);
+      suggestions.push(b);
+      if (suggestions.length >= 3) break;
+    }
+  }
+
+  const listEl = document.getElementById("nearbyList");
+  listEl.innerHTML = "";
+  suggestions.forEach(nb => {
+    const div = document.createElement("div");
+    div.className = "nearby-item";
+    div.onclick = () => openDetail(nb);
+    div.innerHTML = `
+      <div>
+        <div class="nearby-name">${nb.name}</div>
+        <div class="nearby-meta">${nb.district}${nb.distKm != null ? " • " + nb.distKm + " km" : ""} • Wave ${nb.waveH} m • Rip ${nb.ripVel} m/s</div>
+      </div>
+      <span class="pill ${pillClass(nb.risk)}">${nb.risk}</span>
+    `;
+    listEl.appendChild(div);
+  });
+}
+
+function renderBeaches() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  let list = beaches.filter(b => {
+    const mDist = districtFilter === "All" || b.district === districtFilter;
+    const mRisk = riskFilter === "All" || b.risk === riskFilter;
+    const mQ = !q || b.name.toLowerCase().includes(q) || b.district.toLowerCase().includes(q);
+    return mDist && mRisk && mQ;
+  });
+  if (sortNearest && userCoords) {
+    list.sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999));
+  }
+  document.getElementById("matchCount").textContent = `Showing ${list.length} stations`;
+  const grid = document.getElementById("beachGrid");
+  grid.innerHTML = "";
+  list.forEach(b => {
+    const card = document.createElement("div");
+    card.className = "beach-card";
+    card.onclick = () => openDetail(b);
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+        <div>
+          <div style="font-weight:800; font-size:15px;">${b.name}</div>
+          <div style="font-size:12px; color:var(--cyan); font-weight:700;">
+            ${b.district} Coast${b.distKm != null ? " • 📍 " + b.distKm + " km" : ""}
+          </div>
+        </div>
+        <span class="pill ${pillClass(b.risk)}">${b.risk}</span>
+      </div>
+      <div class="metrics">
+        <div><div class="metric-lbl">Rip Vel</div><div class="metric-val">${b.ripVel} m/s</div></div>
+        <div><div class="metric-lbl">Wave Hs</div><div class="metric-val">${b.waveH} m</div></div>
+        <div><div class="metric-lbl">Tide</div><div class="metric-val" style="font-size:11px;">${b.tide}</div></div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openDetail(b) {
+  document.getElementById("dlgDistrict").textContent = `${b.district} District • ${b.lat.toFixed(4)}°N, ${b.lon.toFixed(4)}°E`;
+  document.getElementById("dlgName").textContent = b.name;
+  const rp = document.getElementById("dlgRisk");
+  rp.className = "pill " + pillClass(b.risk);
+  rp.textContent = b.risk + " RISK";
+  document.getElementById("dlgTip").textContent = b.tip;
+  document.getElementById("dlgWave").textContent = b.waveH + " m";
+  document.getElementById("dlgPeriod").textContent = b.waveP + " s";
+  document.getElementById("dlgRip").textContent = b.ripVel + " m/s";
+  document.getElementById("dlgWind").textContent = b.windSpeed + " km/h";
+  document.getElementById("dlgTemp").textContent = b.temp + " °C";
+  document.getElementById("dlgTide").textContent = b.tide;
+  document.getElementById("dlgMap").href = `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lon}`;
+
+  const fcEl = document.getElementById("dlgForecasts");
+  fcEl.innerHTML = (b.forecasts.length ? b.forecasts : [{h:1,waveH:b.waveH,rip:b.ripVel,risk:b.risk}])
+    .map(f => `<div style="padding:8px; border:1px solid var(--border); border-radius:10px; text-align:center;">
+      <div style="font-size:11px; color:var(--muted); font-weight:700;">+${f.h}h</div>
+      <div style="font-weight:800; font-size:12px; margin:2px 0;">${f.risk}</div>
+      <div style="font-size:11px;">${f.waveH}m • ${f.rip}m/s</div>
+    </div>`).join("");
+
+  document.getElementById("detailDialog").showModal();
+}
+
+function setDistrict(d, btn) {
+  districtFilter = d;
+  document.querySelectorAll("#districtChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderBeaches();
+}
+
+function setRisk(r, btn) {
+  riskFilter = r;
+  document.querySelectorAll("#riskChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderBeaches();
+}
+
+function filterByRisk(r) {
+  riskFilter = r;
+  const btns = document.querySelectorAll("#riskChips .chip");
+  btns.forEach(c => c.classList.remove("active"));
+  const idx = r === "HIGH" ? 1 : (r === "MODERATE" ? 2 : 3);
+  if (btns[idx]) btns[idx].classList.add("active");
+  renderBeaches();
+  document.getElementById("beachGrid").scrollIntoView({ behavior: "smooth" });
+}
+
+function toggleNearestSort() {
+  sortNearest = !sortNearest;
+  document.getElementById("btnSortNearest").classList.toggle("btn-primary", sortNearest);
+  if (sortNearest && !userCoords) detectLocation();
+  renderBeaches();
+}
+
+function selectPresetCity(val) {
+  if (!val) return;
+  const [lat, lon, label] = val.split(",");
+  applyCoords(parseFloat(lat), parseFloat(lon), label);
+}
+
+async function detectViaIp() {
+  try {
+    const res = await fetch("https://ipwho.is/");
+    const data = await res.json();
+    if (data && data.success) {
+      applyCoords(data.latitude, data.longitude, `${data.city}, ${data.region} (Network)`);
+      return;
+    }
+  } catch (e) {}
+  applyCoords(18.6414, 72.8722, "Alibag, Konkan Coast (Default)");
+}
+
+function detectLocation() {
+  document.getElementById("userLocLabel").textContent = "🛰 Detecting your location...";
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => applyCoords(pos.coords.latitude, pos.coords.longitude,
+        `${pos.coords.latitude.toFixed(3)}°N, ${pos.coords.longitude.toFixed(3)}°E (GPS)`),
+      () => detectViaIp(),
+      { enableHighAccuracy: true, timeout: 6000 }
+    );
+  } else {
+    detectViaIp();
+  }
+}
+
+detectLocation();
+syncAllLive();
+</script>
+</body>
+</html>
