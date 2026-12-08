@@ -26,23 +26,25 @@
       --high-bd: #fca5a5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(180deg, #e6f2fa 0%, var(--bg) 260px);
+      background: linear-gradient(180deg, #e6f2fa 0%, var(--bg) 280px);
       color: var(--navy);
       min-height: 100vh;
       line-height: 1.45;
+      padding-bottom: 72px;
     }
     header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
@@ -51,9 +53,9 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand img {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
       border: 2px solid var(--cyan);
     }
     .brand h1 { font-size: 18px; font-weight: 800; color: var(--navy); }
@@ -62,7 +64,7 @@
       display: flex; align-items: center; gap: 6px;
     }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--low);
+      width: 8px; height: 8px; border-radius: 50%; background: var(--low); flex-shrink: 0;
       display: inline-block; animation: pulse 1.6s infinite;
     }
     @keyframes pulse {
@@ -82,37 +84,41 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: 0.15s ease;
+      white-space: nowrap;
     }
     .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15); }
     .btn-primary { background: var(--cyan); color: #fff; border-color: var(--cyan); }
     .btn-sos { background: var(--high); color: #fff; border-color: var(--high); }
 
-    main { max-width: 1120px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      min-width: 0;
     }
     .eyebrow { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.04em; text-transform: uppercase; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .nearest-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      border: 1px solid transparent;
+      border: 1px solid transparent; white-space: nowrap;
     }
     .pill-low { background: var(--low-bg); color: var(--low); border-color: var(--low-bd); }
     .pill-mod { background: var(--mod-bg); color: var(--mod); border-color: var(--mod-bd); }
     .pill-high { background: var(--high-bg); color: var(--high); border-color: var(--high-bd); }
 
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
     .stat-box {
       border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer;
-      border: 1px solid transparent; transition: 0.15s;
+      border: 1px solid transparent; transition: 0.15s; min-width: 0;
     }
     .stat-box:hover { transform: translateY(-2px); }
     .stat-num { font-size: 24px; font-weight: 800; }
@@ -122,45 +128,80 @@
     .nearby-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
-      background: #f8fafc; cursor: pointer;
+      background: #f8fafc; cursor: pointer; min-width: 0;
     }
+    .nearby-item > div { min-width: 0; }
     .nearby-item:hover { border-color: var(--cyan); background: #f0f9ff; }
-    .nearby-name { font-size: 13px; font-weight: 700; }
+    .nearby-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .nearby-meta { font-size: 11px; color: var(--muted); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
     .search-input {
-      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 12px;
+      flex: 1; min-width: 0; width: 100%; padding: 10px 14px; border-radius: 12px;
       border: 1px solid var(--border); font-size: 13px; outline: none;
     }
     .search-input:focus { border-color: var(--cyan); }
-    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
     .chip {
       padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
       background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--slate);
+      white-space: nowrap; flex-shrink: 0;
     }
     .chip.active { background: var(--cyan); color: #fff; border-color: var(--cyan); }
 
     .beach-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px; margin-top: 14px;
     }
     .beach-card {
       border: 1px solid var(--border); border-radius: 16px; padding: 14px;
       background: #fff; cursor: pointer; display: grid; gap: 10px;
-      transition: 0.15s;
+      transition: 0.15s; min-width: 0;
     }
     .beach-card:hover { border-color: var(--cyan); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12); }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #f8fafc; padding: 8px; border-radius: 10px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #f8fafc; padding: 8px; border-radius: 10px; }
+    .metrics > div { min-width: 0; }
     .metric-lbl { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .metric-val { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .metric-val { font-size: 13px; font-weight: 800; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .sos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .sos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
     .sos-card {
       border: 1px solid var(--border); border-radius: 14px; padding: 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #f8fafc;
+      background: #f8fafc; min-width: 0;
     }
+
+    /* Showcase: Swipe carousel on mobile, 5-column grid on laptop */
+    .showcase-grid {
+      display: flex; gap: 14px; margin-top: 14px; overflow-x: auto;
+      scroll-snap-type: x mandatory; padding-bottom: 8px;
+    }
+    .showcase-item {
+      flex: 0 0 70%; max-width: 240px; scroll-snap-align: start; text-align: center;
+    }
+    .phone-frame {
+      background: #0f172a; padding: 6px; border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease;
+    }
+    .phone-frame:hover { transform: translateY(-4px); }
+    .phone-frame img { width: 100%; display: block; border-radius: 17px; }
+
+    /* Mobile bottom quick-nav bar */
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+    }
+    .mobile-nav a {
+      text-decoration: none; color: var(--slate); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px;
+    }
+    .mobile-nav a:hover { color: var(--cyan); }
 
     dialog {
       margin: auto; border: none; border-radius: 20px; max-width: 520px; width: 92%;
@@ -168,6 +209,33 @@
     }
     dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
     footer { text-align: center; padding: 24px 16px; font-size: 12px; color: var(--muted); }
+
+    /* Mobile-specific refinements (phones <= 640px) */
+    @media (max-width: 640px) {
+      .header-inner { padding: 10px 12px; gap: 10px; }
+      .brand img { width: 38px; height: 38px; }
+      .brand h1 { font-size: 16px; }
+      .live-sub { font-size: 10px; }
+      .header-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .header-actions .btn { padding: 8px 6px; font-size: 11px; }
+      main { padding: 12px; gap: 14px; }
+      .card { padding: 14px; border-radius: 16px; }
+      .stat-num { font-size: 20px; }
+      .chip-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .chip-bar::-webkit-scrollbar { display: none; }
+      .beach-grid { grid-template-columns: 1fr; }
+      .sos-card { flex-wrap: wrap; }
+    }
+
+    /* Laptop & Desktop refinements (>= 860px) */
+    @media (min-width: 860px) {
+      body { padding-bottom: 0; }
+      .mobile-nav { display: none; }
+      .grid-2 { grid-template-columns: 1.08fr 0.92fr; align-items: stretch; }
+      .beach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .showcase-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow-x: visible; }
+      .showcase-item { flex: none; max-width: none; }
+    }
   </style>
 </head>
 <body>
@@ -190,10 +258,10 @@
 </header>
 
 <main>
-  <div class="grid-2">
+  <div id="sec-surveillance" class="grid-2">
     <!-- Nearest Coastal Sector Card -->
     <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div class="nearest-header">
         <span class="eyebrow">📍 Nearest Coastal Sector</span>
         <div style="display:flex; gap:6px; align-items:center;">
           <span id="nearestRiskPill" class="pill pill-low">DETECTING</span>
@@ -276,7 +344,7 @@
   </div>
 
   <!-- Beaches Directory -->
-  <section class="card">
+  <section id="sec-beaches" class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div>
         <div class="eyebrow">Konkan Coastal Surveillance Directory</div>
@@ -306,10 +374,13 @@
     </div>
 
     <div id="beachGrid" class="beach-grid"></div>
+    <div style="text-align:center; margin-top:14px;">
+      <button id="btnToggleAllBeaches" class="btn" onclick="toggleShowAll()">Show All Stations</button>
+    </div>
   </section>
 
   <!-- Emergency SOS & Survival Rules -->
-  <section class="card">
+  <section id="sec-safety" class="card">
     <div class="eyebrow" style="color:var(--high);">Coastal Emergency Lifeline</div>
     <h2 style="font-size:18px; margin-top:2px;">Immediate Emergency Contacts &amp; Rip-Current Survival</h2>
     <div class="sos-grid">
@@ -343,34 +414,41 @@
   </section>
 
   <!-- Android App Working Screens Showcase -->
-  <section class="card">
+  <section class="card" id="sec-demo">
     <div class="eyebrow">Android Mobile App Showcase</div>
     <h2 style="font-size:18px; margin-top:2px;">Konkan Sagar Suraksha — Live Android App Demo</h2>
     <p style="font-size:12px; color:var(--muted); margin-top:4px;">Real screenshots captured from the live Android app running Open-Meteo telemetry, GPS nearest-beach detection, reactive rip-current radar, and emergency SOS dialers.</p>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-top:14px;">
-      <div style="text-align:center;">
-        <img src="screenshots/02_dashboard_nearest.png" alt="Surveillance Dashboard" style="width:100%; border-radius:16px; border:1px solid var(--border);" />
-        <div style="font-size:12px; font-weight:700; margin-top:6px;">GPS Nearest Beach &amp; Risk</div>
+    <div class="showcase-grid">
+      <div class="showcase-item">
+        <div class="phone-frame"><img src="screenshots/02_dashboard_nearest.png" alt="Surveillance Dashboard" /></div>
+        <div class="showcase-caption">GPS Nearest Beach &amp; Risk</div>
       </div>
-      <div style="text-align:center;">
-        <img src="screenshots/03_all_beaches.png" alt="All 137 Beaches" style="width:100%; border-radius:16px; border:1px solid var(--border);" />
-        <div style="font-size:12px; font-weight:700; margin-top:6px;">137 Beaches Live Directory</div>
+      <div class="showcase-item">
+        <div class="phone-frame"><img src="screenshots/03_all_beaches.png" alt="All 137 Beaches" /></div>
+        <div class="showcase-caption">137 Beaches Live Directory</div>
       </div>
-      <div style="text-align:center;">
-        <img src="screenshots/04_rip_radar.png" alt="Rip Radar & Diagram" style="width:100%; border-radius:16px; border:1px solid var(--border);" />
-        <div style="font-size:12px; font-weight:700; margin-top:6px;">Reactive Rip Radar &amp; Diagram</div>
+      <div class="showcase-item">
+        <div class="phone-frame"><img src="screenshots/04_rip_radar.png" alt="Rip Radar & Diagram" /></div>
+        <div class="showcase-caption">Reactive Rip Radar &amp; Diagram</div>
       </div>
-      <div style="text-align:center;">
-        <img src="screenshots/05_safety_sos.png" alt="Emergency SOS" style="width:100%; border-radius:16px; border:1px solid var(--border);" />
-        <div style="font-size:12px; font-weight:700; margin-top:6px;">Emergency SOS &amp; Alerts</div>
+      <div class="showcase-item">
+        <div class="phone-frame"><img src="screenshots/05_safety_sos.png" alt="Emergency SOS" /></div>
+        <div class="showcase-caption">Emergency SOS &amp; Alerts</div>
       </div>
-      <div style="text-align:center;">
-        <img src="screenshots/01_splash.png" alt="Splash Screen" style="width:100%; border-radius:16px; border:1px solid var(--border);" />
-        <div style="font-size:12px; font-weight:700; margin-top:6px;">Animated Launch Screen</div>
+      <div class="showcase-item">
+        <div class="phone-frame"><img src="screenshots/01_splash.png" alt="Splash Screen" /></div>
+        <div class="showcase-caption">Animated Launch Screen</div>
       </div>
     </div>
   </section>
 </main>
+
+<nav class="mobile-nav" aria-label="Quick sections">
+  <a href="#sec-surveillance">&#128225; Live</a>
+  <a href="#sec-beaches">&#127958;&#65039; Beaches</a>
+  <a href="#sec-safety">&#128737;&#65039; SOS</a>
+  <a href="#sec-demo">&#128241; App Demo</a>
+</nav>
 
 <dialog id="detailDialog">
   <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
@@ -502,6 +580,7 @@ let districtFilter = "All";
 let riskFilter = "All";
 let sortNearest = false;
 let userCoords = null;
+let showAllStations = false;
 
 function degToCompass(deg) {
   const dirs = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
@@ -705,9 +784,14 @@ function renderNearest() {
   });
 }
 
+function toggleShowAll() {
+  showAllStations = !showAllStations;
+  renderBeaches();
+}
+
 function renderBeaches() {
   const q = document.getElementById("searchBox").value.trim().toLowerCase();
-  let list = beaches.filter(b => {
+  const list = beaches.filter(b => {
     const mDist = districtFilter === "All" || b.district === districtFilter;
     const mRisk = riskFilter === "All" || b.risk === riskFilter;
     const mQ = !q || b.name.toLowerCase().includes(q) || b.district.toLowerCase().includes(q);
@@ -716,10 +800,29 @@ function renderBeaches() {
   if (sortNearest && userCoords) {
     list.sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999));
   }
-  document.getElementById("matchCount").textContent = `Showing ${list.length} stations`;
+
+  const isFiltered = districtFilter !== "All" || riskFilter !== "All" || q.length > 0;
+  const totalMatches = list.length;
+  const limitApplied = !isFiltered && !showAllStations && totalMatches > 12;
+  const visible = limitApplied ? list.slice(0, 12) : list;
+
+  document.getElementById("matchCount").textContent = limitApplied
+    ? `Showing 12 of ${totalMatches} stations`
+    : `Showing ${totalMatches} stations`;
+
+  const toggleBtn = document.getElementById("btnToggleAllBeaches");
+  if (toggleBtn) {
+    if (!isFiltered && totalMatches > 12) {
+      toggleBtn.style.display = "inline-flex";
+      toggleBtn.textContent = showAllStations ? "Show Top 12 Stations" : `Show All ${totalMatches} Stations`;
+    } else {
+      toggleBtn.style.display = "none";
+    }
+  }
+
   const grid = document.getElementById("beachGrid");
   grid.innerHTML = "";
-  list.forEach(b => {
+  visible.forEach(b => {
     const card = document.createElement("div");
     card.className = "beach-card";
     card.onclick = () => openDetail(b);
