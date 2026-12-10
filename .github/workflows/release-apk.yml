@@ -37,16 +37,15 @@ jobs:
         run: cp app/build/outputs/apk/debug/app-debug.apk KonkanSagarSuraksha.apk
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0
-          name: "Konkan Sagar Suraksha v1.0.0 (Android APK)"
-          body: |
-            Direct Android APK installer for **Konkan Sagar Suraksha**.
-
-            - Real-time Open-Meteo Marine & Weather Telemetry (137 Konkan beaches)
-            - GPS Nearest-Beach Detection & Neighboring Sector Risk Check
-            - Reactive Rip-Current Radar & Survival Escape Guide
-            - One-Tap Coastal Emergency SOS Dialers (112, 1554, 108)
-          files: KonkanSagarSuraksha.apk
-          make_latest: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 KonkanSagarSuraksha.apk --clobber
+          else
+            gh release create v1.0.0 KonkanSagarSuraksha.apk \
+              --target main \
+              --title "Konkan Sagar Suraksha v1.0.0 (Android APK)" \
+              --notes "Direct Android APK installer for Konkan Sagar Suraksha (Live Open-Meteo Telemetry, 137 Konkan Beaches & Emergency SOS)." \
+              --latest
+          fi
