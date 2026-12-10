@@ -1,0 +1,17 @@
+{
+  "name": "Konkan Sagar Suraksha",
+  "short_name": "KonkanSagar",
+  "description": "Live coastal rip-current telemetry, nearest beach risk & emergency SOS for 137 Konkan beaches.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "app/src/main/res/drawable/app_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

@@ -20,6 +20,17 @@ A real-time Android application built in **Java** for live coastal surveillance,
 
 ---
 
+## 📲 Install on Mobile via QR Code
+
+| Scan to Install Android App (APK) | Scan to Open Live Mobile Web App |
+| :---: | :---: |
+| <img src="screenshots/qr_install_apk.png" width="210" alt="QR Code to Install Konkan Sagar Suraksha Android APK" /> | <img src="screenshots/qr_web_app.png" width="210" alt="QR Code for Konkan Sagar Suraksha Web App" /> |
+| **[⬇️ Direct Download Android APK (v1.0.0)](https://github.com/dishasatam/KonkanSagarSuraksha/releases/latest/download/KonkanSagarSuraksha.apk)**<br><sub>Scan with Android camera → Open APK → Tap **Install** (allow browser/unknown apps if prompted).</sub> | **[🌐 Open Live Web App](https://dishasatam.github.io/KonkanSagarSuraksha/)**<br><sub>Scan on iPhone or Android → Tap **Share / Menu → Add to Home Screen**.</sub> |
+
+> **Shareable QR Poster:** [Download `qr_install_card.png`](screenshots/qr_install_card.png)
+
+---
+
 ## 📱 Live App Working Demo (Verified on Android)
 
 | Surveillance & Nearest Beach | All 137 Beaches (Live Telemetry) |

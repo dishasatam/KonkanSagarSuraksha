@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
   <title>Konkan Sagar Suraksha — Live Coastal Rip-Current &amp; Ocean Safety</title>
   <link rel="icon" type="image/jpeg" href="app/src/main/res/drawable/app_logo.jpg" />
+  <link rel="apple-touch-icon" href="app/src/main/res/drawable/app_logo.jpg" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root {
       --bg: #f4f8fb;
@@ -190,17 +193,48 @@
     .phone-frame:hover { transform: translateY(-4px); }
     .phone-frame img { width: 100%; display: block; border-radius: 17px; }
 
+    /* Mobile App Install & QR Section */
+    .install-grid {
+      display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 14px; align-items: center;
+    }
+    .qr-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; text-align: center; max-width: 280px; width: 100%; margin: 0 auto;
+    }
+    .qr-tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .qr-tab {
+      border: 1px solid var(--border); background: #fff; color: var(--slate);
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .qr-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .qr-frame {
+      background: #fff; padding: 10px; border-radius: 14px; border: 1px solid var(--border);
+      display: inline-block; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+    .qr-frame img { width: 200px; height: 200px; display: block; image-rendering: pixelated; }
+    .install-steps {
+      margin-top: 12px; display: grid; gap: 8px;
+    }
+    .install-step {
+      display: flex; align-items: start; gap: 10px; padding: 9px 12px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; font-size: 12px; color: var(--slate);
+    }
+    .install-num {
+      width: 22px; height: 22px; border-radius: 999px; background: var(--cyan); color: #fff;
+      font-weight: 800; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
     /* Mobile bottom quick-nav bar */
     .mobile-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px;
     }
     .mobile-nav a {
-      text-decoration: none; color: var(--slate); font-size: 11px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px;
+      text-decoration: none; color: var(--slate); font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; white-space: nowrap;
     }
     .mobile-nav a:hover { color: var(--cyan); }
 
@@ -217,7 +251,7 @@
       .brand img { width: 38px; height: 38px; }
       .brand h1 { font-size: 16px; }
       .live-sub { font-size: 10px; }
-      .header-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .header-actions { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .header-actions .btn { padding: 8px 6px; font-size: 11px; }
       main { padding: 12px; gap: 14px; }
       .card { padding: 14px; border-radius: 16px; }
@@ -226,6 +260,10 @@
       .chip-bar::-webkit-scrollbar { display: none; }
       .beach-grid { grid-template-columns: 1fr; }
       .sos-card { flex-wrap: wrap; }
+    }
+
+    @media (min-width: 680px) {
+      .install-grid { grid-template-columns: 280px 1fr; align-items: start; }
     }
 
     /* Laptop & Desktop refinements (>= 860px) */
@@ -253,7 +291,8 @@
     <div class="header-actions">
       <button class="btn btn-primary" onclick="syncAllLive()">🌊 Sync Live Data</button>
       <button class="btn" onclick="detectLocation()">📍 My Location</button>
-      <a class="btn" href="https://github.com/dishasatam/KonkanSagarSuraksha" target="_blank" rel="noopener">💻 Android Source</a>
+      <a class="btn" href="#sec-install">📲 Install App</a>
+      <a class="btn" href="https://github.com/dishasatam/KonkanSagarSuraksha" target="_blank" rel="noopener">💻 Source</a>
     </div>
   </div>
 </header>
@@ -414,6 +453,47 @@
     </div>
   </section>
 
+  <!-- Install on Mobile via QR Code -->
+  <section class="card" id="sec-install">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div>
+        <div class="eyebrow">📲 Install on Your Phone</div>
+        <h2 style="font-size:18px; margin-top:2px;">Scan QR Code to Install Konkan Sagar Suraksha</h2>
+      </div>
+      <span class="pill pill-low">v1.0.0 • Android 7.0+ (APK)</span>
+    </div>
+    <div class="install-grid">
+      <div class="qr-card">
+        <div class="qr-tabs">
+          <button class="qr-tab active" id="tabQrApk" onclick="switchQr('apk')">🤖 Android APK</button>
+          <button class="qr-tab" id="tabQrWeb" onclick="switchQr('web')">🌐 Web / iPhone</button>
+        </div>
+        <div class="qr-frame">
+          <img id="qrImg" src="screenshots/qr_install_apk.png" alt="Scan QR Code to Install Konkan Sagar Suraksha Android App" />
+        </div>
+        <div id="qrCaption" style="font-size:11px; color:var(--slate); font-weight:700; margin-top:10px;">
+          Scan with your phone camera to download KonkanSagarSuraksha.apk directly.
+        </div>
+      </div>
+
+      <div>
+        <p style="font-size:13px; color:var(--slate);">
+          Open your mobile camera or QR scanner and point it at the QR code to download and install the native Android app with live Open-Meteo telemetry, GPS nearest-beach risk detection, rip radar, and emergency SOS dialers.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <a class="btn btn-primary" href="https://github.com/dishasatam/KonkanSagarSuraksha/releases/latest/download/KonkanSagarSuraksha.apk">⬇️ Download Android APK</a>
+          <a class="btn" id="btnSaveQr" href="screenshots/qr_install_card.png" download="KonkanSagarSuraksha-Install-QR.png">🖼️ Save Shareable QR Card</a>
+          <button class="btn" onclick="copyInstallUrl(this)">🔗 Copy Install Link</button>
+        </div>
+        <div class="install-steps">
+          <div class="install-step"><span class="install-num">1</span><div><strong>Scan QR Code (or tap Download APK)</strong> using any Android camera app, Google Lens, or browser.</div></div>
+          <div class="install-step"><span class="install-num">2</span><div><strong>Open the downloaded APK</strong> (<code>KonkanSagarSuraksha.apk</code>) from your browser downloads notification.</div></div>
+          <div class="install-step"><span class="install-num">3</span><div><strong>Tap Install</strong> (allow <em>"Install unknown apps"</em> for Chrome/Files once if Android prompts). On iPhone, switch to <em>Web / iPhone</em> QR and tap <strong>Share → Add to Home Screen</strong>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Android App Working Screens Showcase -->
   <section class="card" id="sec-demo">
     <div class="eyebrow">Android Mobile App Showcase</div>
@@ -448,7 +528,8 @@
   <a href="#sec-surveillance">&#128225; Live</a>
   <a href="#sec-beaches">&#127958;&#65039; Beaches</a>
   <a href="#sec-safety">&#128737;&#65039; SOS</a>
-  <a href="#sec-demo">&#128241; App Demo</a>
+  <a href="#sec-install">&#128242; Install</a>
+  <a href="#sec-demo">&#128241; Demo</a>
 </nav>
 
 <dialog id="detailDialog">
@@ -933,6 +1014,37 @@ function detectLocation() {
     );
   } else {
     detectViaIp();
+  }
+}
+
+function switchQr(mode) {
+  const img = document.getElementById("qrImg");
+  const cap = document.getElementById("qrCaption");
+  const tabApk = document.getElementById("tabQrApk");
+  const tabWeb = document.getElementById("tabQrWeb");
+  if (mode === "web") {
+    img.src = "screenshots/qr_web_app.png";
+    cap.textContent = "Scan to open live web app → Tap 'Add to Home Screen' on Android or iPhone.";
+    tabWeb.classList.add("active");
+    tabApk.classList.remove("active");
+  } else {
+    img.src = "screenshots/qr_install_apk.png";
+    cap.textContent = "Scan with your phone camera to download KonkanSagarSuraksha.apk directly.";
+    tabApk.classList.add("active");
+    tabWeb.classList.remove("active");
+  }
+}
+
+function copyInstallUrl(btn) {
+  const url = "https://github.com/dishasatam/KonkanSagarSuraksha/releases/latest/download/KonkanSagarSuraksha.apk";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "✅ Link Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    });
+  } else {
+    window.prompt("Copy Android APK link:", url);
   }
 }
 
