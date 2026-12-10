@@ -224,6 +224,48 @@
       font-weight: 800; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
+    /* Debug App Simulator + QR Split */
+    .debug-split { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .dbg-phone {
+      width: 100%; max-width: 356px; margin: 0 auto;
+      background: #0f172a; border-radius: 34px; padding: 10px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22); border: 2px solid #1e293b;
+    }
+    .dbg-screen {
+      background: #f1f7fc; border-radius: 25px; overflow: hidden;
+      display: flex; flex-direction: column; height: 610px;
+    }
+    .dbg-statusbar {
+      background: #fff; padding: 6px 16px 2px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; font-weight: 700; color: var(--navy);
+    }
+    .dbg-cam { width: 10px; height: 10px; border-radius: 50%; background: #0f172a; }
+    .dbg-appbar {
+      background: #fff; padding: 6px 12px 10px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dbg-appbar img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--cyan); object-fit: cover; flex-shrink: 0; }
+    .dbg-wave-btn {
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--navy); font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dbg-body { flex: 1; overflow-y: auto; padding: 10px; display: grid; gap: 10px; align-content: start; }
+    .dbg-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); min-width: 0;
+    }
+    .dbg-bottomnav {
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 2px;
+    }
+    .dbg-tab {
+      border: none; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px; cursor: pointer;
+    }
+    .dbg-tab.active { color: var(--cyan); }
+    .dbg-canvas { width: 100%; display: block; border-radius: 12px; background: #f8fbff; border: 1px solid var(--border); }
+
     /* Mobile bottom quick-nav bar */
     .mobile-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
@@ -274,6 +316,7 @@
       .beach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .showcase-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow-x: visible; }
       .showcase-item { flex: none; max-width: none; }
+      .debug-split { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
     }
   </style>
 </head>
@@ -291,8 +334,8 @@
     <div class="header-actions">
       <button class="btn btn-primary" onclick="syncAllLive()">🌊 Sync Live Data</button>
       <button class="btn" onclick="detectLocation()">📍 My Location</button>
-      <a class="btn" href="#sec-install">📲 Install App</a>
-      <a class="btn" href="https://github.com/dishasatam/KonkanSagarSuraksha" target="_blank" rel="noopener">💻 Source</a>
+      <a class="btn" href="#sec-install">📲 Install QR</a>
+      <a class="btn" href="#sec-debug">📱 Debug View</a>
     </div>
   </div>
 </header>
@@ -453,42 +496,81 @@
     </div>
   </section>
 
-  <!-- Install on Mobile via QR Code -->
+  <!-- Install on Mobile via QR Code + Interactive Android Debug App Preview -->
   <section class="card" id="sec-install">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
       <div>
-        <div class="eyebrow">📲 Install on Your Phone</div>
-        <h2 style="font-size:18px; margin-top:2px;">Scan QR Code to Install Konkan Sagar Suraksha</h2>
+        <div class="eyebrow">📲 Install &amp; Debug App View</div>
+        <h2 style="font-size:18px; margin-top:2px;">Scan QR to Install on Mobile • Live Android Debug View</h2>
       </div>
-      <span class="pill pill-low">v1.0.0 • Android 7.0+ (APK)</span>
+      <span class="pill pill-low">v1.0.0 Debug APK • Android 7.0+</span>
     </div>
-    <div class="install-grid">
-      <div class="qr-card">
-        <div class="qr-tabs">
-          <button class="qr-tab active" id="tabQrApk" onclick="switchQr('apk')">🤖 Android APK</button>
-          <button class="qr-tab" id="tabQrWeb" onclick="switchQr('web')">🌐 Web / iPhone</button>
-        </div>
-        <div class="qr-frame">
-          <img id="qrImg" src="screenshots/qr_install_apk.png" alt="Scan QR Code to Install Konkan Sagar Suraksha Android App" />
-        </div>
-        <div id="qrCaption" style="font-size:11px; color:var(--slate); font-weight:700; margin-top:10px;">
-          Scan with your phone camera to download KonkanSagarSuraksha.apk directly.
+
+    <div class="debug-split" style="margin-top:14px;">
+      <!-- Left: QR Code & Direct Debug APK Installer -->
+      <div>
+        <div class="install-grid" style="margin-top:0;">
+          <div class="qr-card">
+            <div class="qr-tabs">
+              <button class="qr-tab active" id="tabQrApk" onclick="switchQr('apk')">🤖 Debug APK</button>
+              <button class="qr-tab" id="tabQrWeb" onclick="switchQr('web')">🌐 Debug Web View</button>
+            </div>
+            <div class="qr-frame">
+              <img id="qrImg" src="screenshots/qr_install_apk.png" alt="Scan QR Code to Install Konkan Sagar Suraksha Android Debug APK" />
+            </div>
+            <div id="qrCaption" style="font-size:11px; color:var(--slate); font-weight:700; margin-top:10px;">
+              Scan with your phone camera to download KonkanSagarSuraksha-debug.apk directly.
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:13px; color:var(--slate);">
+              Scan with any phone camera to install the <strong>verified Android Debug APK</strong> (<code>36.9 MB</code>) directly over HTTPS—featuring GPS nearest-beach risk, 137 Open-Meteo stations, live Rip Radar, and SOS dialers.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+              <a class="btn btn-primary" href="https://dishasatam.github.io/KonkanSagarSuraksha/downloads/KonkanSagarSuraksha-debug.apk" download="KonkanSagarSuraksha-debug.apk">⬇️ Download Debug APK</a>
+              <a class="btn" id="btnSaveQr" href="screenshots/qr_install_card.png" download="KonkanSagarSuraksha-Install-QR.png">🖼️ Save QR Card</a>
+              <button class="btn" onclick="copyInstallUrl(this)">🔗 Copy APK Link</button>
+            </div>
+            <div class="install-steps">
+              <div class="install-step"><span class="install-num">1</span><div><strong>Scan the QR Code</strong> with Android Camera / Google Lens (or tap <strong>Download Debug APK</strong>).</div></div>
+              <div class="install-step"><span class="install-num">2</span><div><strong>Tap the downloaded file</strong> (<code>KonkanSagarSuraksha-debug.apk</code>) and allow <em>Install unknown apps</em> if prompted.</div></div>
+              <div class="install-step"><span class="install-num">3</span><div><strong>Open the Debug App on your phone</strong>—or switch to <em>Debug Web View</em> QR on iPhone and tap <strong>Share → Add to Home Screen</strong>.</div></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div>
-        <p style="font-size:13px; color:var(--slate);">
-          Open your mobile camera or QR scanner and point it at the QR code to download and install the native Android app with live Open-Meteo telemetry, GPS nearest-beach risk detection, rip radar, and emergency SOS dialers.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
-          <a class="btn btn-primary" href="https://github.com/dishasatam/KonkanSagarSuraksha/releases/latest/download/KonkanSagarSuraksha.apk">⬇️ Download Android APK</a>
-          <a class="btn" id="btnSaveQr" href="screenshots/qr_install_card.png" download="KonkanSagarSuraksha-Install-QR.png">🖼️ Save Shareable QR Card</a>
-          <button class="btn" onclick="copyInstallUrl(this)">🔗 Copy Install Link</button>
-        </div>
-        <div class="install-steps">
-          <div class="install-step"><span class="install-num">1</span><div><strong>Scan QR Code (or tap Download APK)</strong> using any Android camera app, Google Lens, or browser.</div></div>
-          <div class="install-step"><span class="install-num">2</span><div><strong>Open the downloaded APK</strong> (<code>KonkanSagarSuraksha.apk</code>) from your browser downloads notification.</div></div>
-          <div class="install-step"><span class="install-num">3</span><div><strong>Tap Install</strong> (allow <em>"Install unknown apps"</em> for Chrome/Files once if Android prompts). On iPhone, switch to <em>Web / iPhone</em> QR and tap <strong>Share → Add to Home Screen</strong>.</div></div>
+      <!-- Right: Interactive Android Debug Phone Frame -->
+      <div id="sec-debug">
+        <div class="eyebrow" style="text-align:center; margin-bottom:8px;">📱 Interactive Android Debug Preview (Matches APK UI)</div>
+        <div class="dbg-phone">
+          <div class="dbg-screen">
+            <div class="dbg-statusbar">
+              <span id="dbgClock">1:34</span>
+              <span class="dbg-cam" aria-hidden="true"></span>
+              <span>5G • 🔋</span>
+            </div>
+            <div class="dbg-appbar">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <img src="app/src/main/res/drawable/app_logo.jpg" alt="App Crest" />
+                <div style="min-width:0;">
+                  <div style="font-size:13px; font-weight:800; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Konkan Sagar Suraksha</div>
+                  <div style="font-size:9px; font-weight:700; color:var(--cyan);">• LIVE OPEN-METEO • 137 STATIONS</div>
+                </div>
+              </div>
+              <button class="dbg-wave-btn" title="Open Rip Radar" onclick="setDbgTab('radar')">≈</button>
+            </div>
+
+            <div class="dbg-body" id="dbgBody"></div>
+
+            <div class="dbg-bottomnav" role="tablist" aria-label="Android Debug Tabs">
+              <button class="dbg-tab active" data-tab="surv" onclick="setDbgTab('surv')"><span>⊞</span><span>Surveillance</span></button>
+              <button class="dbg-tab" data-tab="beaches" onclick="setDbgTab('beaches')"><span>🏖️</span><span>All Beaches</span></button>
+              <button class="dbg-tab" data-tab="radar" onclick="setDbgTab('radar')"><span>◎</span><span>Rip Radar</span></button>
+              <button class="dbg-tab" data-tab="sos" onclick="setDbgTab('sos')"><span>🛡️</span><span>Safety &amp; SOS</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -497,8 +579,8 @@
   <!-- Android App Working Screens Showcase -->
   <section class="card" id="sec-demo">
     <div class="eyebrow">Android Mobile App Showcase</div>
-    <h2 style="font-size:18px; margin-top:2px;">Konkan Sagar Suraksha — Live Android App Demo</h2>
-    <p style="font-size:12px; color:var(--muted); margin-top:4px;">Real screenshots captured from the live Android app running Open-Meteo telemetry, GPS nearest-beach detection, reactive rip-current radar, and emergency SOS dialers.</p>
+    <h2 style="font-size:18px; margin-top:2px;">Konkan Sagar Suraksha — Captured Debug Screens</h2>
+    <p style="font-size:12px; color:var(--muted); margin-top:4px;">Actual screenshots captured from the debug Android APK running live Open-Meteo telemetry, GPS nearest-beach detection, reactive rip-current radar, and emergency SOS dialers.</p>
     <div class="showcase-grid">
       <div class="showcase-item">
         <div class="phone-frame"><img src="screenshots/02_dashboard_nearest.png" alt="Surveillance Dashboard" /></div>
@@ -529,7 +611,7 @@
   <a href="#sec-beaches">&#127958;&#65039; Beaches</a>
   <a href="#sec-safety">&#128737;&#65039; SOS</a>
   <a href="#sec-install">&#128242; Install</a>
-  <a href="#sec-demo">&#128241; Demo</a>
+  <a href="#sec-debug">&#128241; Debug</a>
 </nav>
 
 <dialog id="detailDialog">
@@ -777,6 +859,7 @@ async function syncAllLive() {
   updateSummary();
   renderNearest();
   renderBeaches();
+  if (typeof renderDbgPhone === "function") renderDbgPhone();
 }
 
 function updateSummary() {
@@ -812,6 +895,7 @@ function applyCoords(lat, lon, label) {
   renderNearest();
   updateSummary();
   renderBeaches();
+  if (typeof renderDbgPhone === "function") renderDbgPhone();
 }
 
 function getNearestBeach() {
@@ -1024,19 +1108,19 @@ function switchQr(mode) {
   const tabWeb = document.getElementById("tabQrWeb");
   if (mode === "web") {
     img.src = "screenshots/qr_web_app.png";
-    cap.textContent = "Scan to open live web app → Tap 'Add to Home Screen' on Android or iPhone.";
+    cap.textContent = "Scan to open Mobile Debug View → Tap 'Add to Home Screen' on Android or iPhone.";
     tabWeb.classList.add("active");
     tabApk.classList.remove("active");
   } else {
     img.src = "screenshots/qr_install_apk.png";
-    cap.textContent = "Scan with your phone camera to download KonkanSagarSuraksha.apk directly.";
+    cap.textContent = "Scan with your phone camera to download KonkanSagarSuraksha-debug.apk directly.";
     tabApk.classList.add("active");
     tabWeb.classList.remove("active");
   }
 }
 
 function copyInstallUrl(btn) {
-  const url = "https://github.com/dishasatam/KonkanSagarSuraksha/releases/latest/download/KonkanSagarSuraksha.apk";
+  const url = "https://dishasatam.github.io/KonkanSagarSuraksha/downloads/KonkanSagarSuraksha-debug.apk";
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(() => {
       const orig = btn.textContent;
@@ -1044,10 +1128,322 @@ function copyInstallUrl(btn) {
       setTimeout(() => { btn.textContent = orig; }, 2000);
     });
   } else {
-    window.prompt("Copy Android APK link:", url);
+    window.prompt("Copy Android Debug APK link:", url);
   }
 }
 
+let dbgTab = "surv";
+let dbgStationId = null;
+let dbgRadarRaf = null;
+let dbgPhase = 0;
+
+function stopDbgRadarAnim() {
+  if (dbgRadarRaf) {
+    cancelAnimationFrame(dbgRadarRaf);
+    dbgRadarRaf = null;
+  }
+}
+
+function setDbgTab(tab) {
+  dbgTab = tab;
+  document.querySelectorAll(".dbg-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+  });
+  stopDbgRadarAnim();
+  renderDbgPhone();
+}
+
+function setDbgStation(id) {
+  dbgStationId = id;
+  renderDbgPhone();
+}
+
+function renderDbgBeachesList(q) {
+  const host = document.getElementById("dbgBeachListHost");
+  if (!host) return;
+  const term = (q || "").trim().toLowerCase();
+  const sorted = [...beaches].sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999));
+  const filtered = sorted.filter(b => !term || b.name.toLowerCase().includes(term) || b.district.toLowerCase().includes(term));
+  const slice = term ? filtered : filtered.slice(0, 18);
+  host.innerHTML = slice.map(b => `
+    <div class="dbg-card" style="padding:10px; cursor:pointer;" onclick="openDetail(beaches.find(x=>x.id==='${b.id}'))">
+      <div style="display:flex; justify-content:space-between; align-items:start; gap:6px;">
+        <div style="min-width:0;">
+          <div style="font-size:12px; font-weight:800; color:var(--navy);">${b.name}</div>
+          <div style="font-size:10px; color:var(--cyan); font-weight:700;">${b.district}${b.distKm != null ? " • " + b.distKm + " km" : ""}</div>
+        </div>
+        <span class="pill ${pillClass(b.risk)}" style="font-size:9px; padding:2px 7px;">${b.risk}</span>
+      </div>
+      <div style="font-size:10px; color:var(--muted); margin-top:4px;">Wave ${b.waveH} m • Rip ${b.ripVel} m/s • ${b.tide}</div>
+    </div>
+  `).join("") || `<div style="font-size:11px; color:var(--muted); text-align:center; padding:12px;">No matching beaches</div>`;
+}
+
+function drawRipDiagram(station) {
+  const c = document.getElementById("dbgDiagramCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const riskCol = station.risk === "HIGH" ? "#dc2626" : (station.risk === "MODERATE" ? "#d97706" : "#16a34a");
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, "#bae6fd");
+  bg.addColorStop(0.75, "#e0f2fe");
+  bg.addColorStop(0.76, "#fde68a");
+  bg.addColorStop(1, "#fcd34d");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Sandbars left & right
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.beginPath(); ctx.ellipse(w * 0.22, h * 0.62, 58, 12, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(w * 0.78, h * 0.62, 58, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Seaward rip neck jet in center
+  ctx.strokeStyle = riskCol;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.5, h * 0.72);
+  ctx.lineTo(w * 0.5, h * 0.16);
+  ctx.stroke();
+  ctx.fillStyle = riskCol;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.5, h * 0.10);
+  ctx.lineTo(w * 0.5 - 8, h * 0.22);
+  ctx.lineTo(w * 0.5 + 8, h * 0.22);
+  ctx.closePath();
+  ctx.fill();
+
+  // Parallel escape arrows (green)
+  ctx.strokeStyle = "#16a34a";
+  ctx.lineWidth = 3;
+  [[-1, 0.45], [1, 0.55]].forEach(([dir]) => {
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5, h * 0.44);
+    ctx.lineTo(w * 0.5 + dir * 72, h * 0.44);
+    ctx.stroke();
+    ctx.fillStyle = "#16a34a";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5 + dir * 82, h * 0.44);
+    ctx.lineTo(w * 0.5 + dir * 70, h * 0.44 - 6);
+    ctx.lineTo(w * 0.5 + dir * 70, h * 0.44 + 6);
+    ctx.closePath();
+    ctx.fill();
+  });
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 10px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(`RIP CHANNEL • ${station.ripVel} m/s SEAWARD`, w * 0.5, h * 0.08 + 10);
+  ctx.fillStyle = "#166534";
+  ctx.fillText("SWIM PARALLEL TO ESCAPE", w * 0.5, h * 0.55);
+  ctx.fillStyle = "#78350f";
+  ctx.fillText("KONKAN SHORELINE / BEACH", w * 0.5, h * 0.90);
+}
+
+function startDbgRadarAnim(station) {
+  stopDbgRadarAnim();
+  const canvas = document.getElementById("dbgRadarCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const riskCol = station.risk === "HIGH" ? [220, 38, 38] : (station.risk === "MODERATE" ? [217, 119, 6] : [22, 163, 74]);
+  const speed = 0.014 + Math.min(2.5, station.ripVel) * 0.014;
+
+  function frame() {
+    if (dbgTab !== "radar" || !document.getElementById("dbgRadarCanvas")) {
+      stopDbgRadarAnim();
+      return;
+    }
+    const w = canvas.width, h = canvas.height;
+    const cx = w / 2, cy = h / 2, maxR = Math.min(w, h) * 0.43;
+    ctx.clearRect(0, 0, w, h);
+
+    // Static grid rings
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    [0.33, 0.66, 1.0].forEach(f => {
+      ctx.beginPath(); ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR); ctx.stroke();
+
+    // Expanding pulses
+    for (let i = 0; i < 3; i++) {
+      const p = (dbgPhase + i / 3) % 1;
+      ctx.strokeStyle = `rgba(${riskCol[0]}, ${riskCol[1]}, ${riskCol[2]}, ${(1 - p) * 0.75})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, cy, maxR * p, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Sweep line
+    const ang = dbgPhase * Math.PI * 2;
+    ctx.strokeStyle = `rgba(${riskCol[0]}, ${riskCol[1]}, ${riskCol[2]}, 0.9)`;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(ang) * maxR, cy + Math.sin(ang) * maxR);
+    ctx.stroke();
+
+    // Center dot
+    ctx.fillStyle = `rgb(${riskCol[0]}, ${riskCol[1]}, ${riskCol[2]})`;
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+
+    dbgPhase = (dbgPhase + speed) % 1;
+    dbgRadarRaf = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+function renderDbgPhone() {
+  const body = document.getElementById("dbgBody");
+  if (!body) return;
+  const now = new Date();
+  const clk = document.getElementById("dbgClock");
+  if (clk) clk.textContent = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+
+  const nearest = getNearestBeach() || beaches[0];
+  const high = beaches.filter(b => b.risk === "HIGH").length;
+  const mod = beaches.filter(b => b.risk === "MODERATE").length;
+  const low = beaches.length - high - mod;
+
+  if (dbgTab === "surv") {
+    const sorted = [...beaches].filter(b => b.id !== nearest.id).sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999));
+    const seen = new Set([nearest.name.replace(/^Near /i, "").split(" - ")[0].toLowerCase()]);
+    const near3 = [];
+    for (const b of sorted) {
+      const base = b.name.replace(/^Near /i, "").split(" - ")[0].toLowerCase();
+      if (!seen.has(base)) { seen.add(base); near3.push(b); if (near3.length >= 3) break; }
+    }
+    body.innerHTML = `
+      <div class="dbg-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+          <span style="font-size:9px; font-weight:800; color:var(--cyan);">📍 NEAREST COASTAL SECTOR</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <span class="pill ${pillClass(nearest.risk)}" style="font-size:9px; padding:2px 6px;">${nearest.risk} RISK</span>
+            <span class="pill" style="font-size:9px; padding:2px 6px; border-color:var(--border); color:var(--cyan);">GPS</span>
+          </div>
+        </div>
+        <div style="font-size:14px; font-weight:800; color:var(--navy); margin-top:4px;">${nearest.name} (${nearest.district})</div>
+        <div style="font-size:10px; color:var(--slate); margin-top:2px;">📍 ${nearest.distKm != null ? nearest.distKm + " km away • " : ""}Waves: ${nearest.waveH} m • Rip: ${nearest.ripVel} m/s</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+          <button class="btn btn-primary" style="padding:6px; font-size:10px; border-radius:9px;" onclick="openDetail(beaches.find(x=>x.id==='${nearest.id}'))">VIEW DIAGNOSTICS</button>
+          <a class="btn btn-primary" style="padding:6px; font-size:10px; border-radius:9px;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${nearest.lat},${nearest.lon}">🧭 DIRECTIONS</a>
+        </div>
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+          <div style="font-size:9px; font-weight:800; color:var(--cyan); margin-bottom:5px;">OTHER NEARBY BEACHES TO CHECK RISK</div>
+          <div style="display:grid; gap:5px;">
+            ${near3.map(nb => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 8px; border:1px solid var(--border); border-radius:10px; cursor:pointer;" onclick="openDetail(beaches.find(x=>x.id==='${nb.id}'))">
+                <div style="min-width:0;">
+                  <div style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${nb.name}</div>
+                  <div style="font-size:9px; color:var(--muted);">${nb.district}${nb.distKm != null ? " • " + nb.distKm + " km" : ""} • Wave ${nb.waveH}m • Rip ${nb.ripVel}m/s</div>
+                </div>
+                <span class="pill ${pillClass(nb.risk)}" style="font-size:9px; padding:2px 6px;">${nb.risk}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="dbg-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:9px; font-weight:800; color:var(--cyan);">MAHARASHTRA COASTLINE STATUS</div>
+            <div style="font-size:10px; color:var(--muted);">Real-Time Hydrodynamic Ingestion</div>
+          </div>
+          <span style="font-size:10px; font-weight:800;">${beaches.length} Stations</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px;">
+          <div class="pill-high" style="border:1px solid var(--high-bd); border-radius:10px; padding:6px; text-align:center;">
+            <div style="font-size:15px; font-weight:800;">${high}</div>
+            <div style="font-size:9px; font-weight:700;">High Danger</div>
+          </div>
+          <div class="pill-mod" style="border:1px solid var(--mod-bd); border-radius:10px; padding:6px; text-align:center;">
+            <div style="font-size:15px; font-weight:800;">${mod}</div>
+            <div style="font-size:9px; font-weight:700;">Moderate</div>
+          </div>
+          <div class="pill-low" style="border:1px solid var(--low-bd); border-radius:10px; padding:6px; text-align:center;">
+            <div style="font-size:15px; font-weight:800;">${low}</div>
+            <div style="font-size:9px; font-weight:700;">Safe Swims</div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (dbgTab === "beaches") {
+    body.innerHTML = `
+      <input id="dbgSearch" class="search-input" style="padding:8px 10px; font-size:11px; border-radius:10px;" type="search" placeholder="Search 137 Konkan beaches..." oninput="renderDbgBeachesList(this.value)" />
+      <div id="dbgBeachListHost" style="display:grid; gap:7px;"></div>
+    `;
+    renderDbgBeachesList("");
+  } else if (dbgTab === "radar") {
+    const st = beaches.find(b => b.id === dbgStationId) || nearest;
+    const opts = beaches.slice(0, 40).map(b => `<option value="${b.id}" ${b.id === st.id ? "selected" : ""}>${b.name} (${b.district})</option>`).join("");
+    body.innerHTML = `
+      <div class="dbg-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="font-size:9px; font-weight:800; color:var(--cyan);">REACTIVE RIP PULSE RADAR</span>
+          <span class="pill ${pillClass(st.risk)}" style="font-size:9px; padding:2px 6px;">${st.risk} RISK</span>
+        </div>
+        <select class="btn" style="width:100%; margin-top:6px; padding:6px 8px; font-size:11px; justify-content:space-between;" onchange="setDbgStation(this.value)">
+          ${opts}
+        </select>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:8px; text-align:center;">
+          <div style="background:#f8fafc; border-radius:8px; padding:5px;"><div style="font-size:8px; color:var(--muted); font-weight:800;">WAVE</div><div style="font-size:12px; font-weight:800;">${st.waveH} m</div></div>
+          <div style="background:#f8fafc; border-radius:8px; padding:5px;"><div style="font-size:8px; color:var(--muted); font-weight:800;">RIP VEL</div><div style="font-size:12px; font-weight:800;">${st.ripVel} m/s</div></div>
+          <div style="background:#f8fafc; border-radius:8px; padding:5px;"><div style="font-size:8px; color:var(--muted); font-weight:800;">WIND</div><div style="font-size:12px; font-weight:800;">${st.windSpeed} km/h</div></div>
+        </div>
+        <canvas id="dbgRadarCanvas" class="dbg-canvas" width="300" height="165" style="margin-top:8px;"></canvas>
+      </div>
+      <div class="dbg-card">
+        <div style="font-size:9px; font-weight:800; color:var(--cyan); margin-bottom:6px;">RIP CURRENT ESCAPE DIAGRAM</div>
+        <canvas id="dbgDiagramCanvas" class="dbg-canvas" width="300" height="150"></canvas>
+      </div>
+    `;
+    drawRipDiagram(st);
+    startDbgRadarAnim(st);
+  } else if (dbgTab === "sos") {
+    body.innerHTML = `
+      <div style="font-size:9px; font-weight:800; color:var(--high); letter-spacing:0.03em;">COASTAL EMERGENCY LIFELINE</div>
+      <div style="font-size:14px; font-weight:800; color:var(--navy); margin-top:-4px;">Immediate One-Tap Dialers</div>
+      <div class="dbg-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <span style="font-size:18px;">📞</span>
+          <div><div style="font-size:12px; font-weight:800;">National Emergency</div><div style="font-size:9px; color:var(--muted);">Police • Disaster • 24x7</div></div>
+        </div>
+        <a class="btn btn-primary" style="padding:6px 10px; font-size:10px; border-radius:999px;" href="tel:112">DIAL 112</a>
+      </div>
+      <div class="dbg-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <span style="font-size:18px;">🛡️</span>
+          <div><div style="font-size:12px; font-weight:800;">Indian Coast Guard</div><div style="font-size:9px; color:var(--muted);">Maritime Rescue MRCC</div></div>
+        </div>
+        <a class="btn btn-primary" style="padding:6px 10px; font-size:10px; border-radius:999px;" href="tel:1554">DIAL 1554</a>
+      </div>
+      <div class="dbg-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <span style="font-size:18px;">🚑</span>
+          <div><div style="font-size:12px; font-weight:800;">Medical Ambulance</div><div style="font-size:9px; color:var(--muted);">Coastal Rapid Response</div></div>
+        </div>
+        <a class="btn btn-primary" style="padding:6px 10px; font-size:10px; border-radius:999px;" href="tel:108">DIAL 108</a>
+      </div>
+      <div style="font-size:9px; font-weight:800; color:var(--cyan); margin-top:4px;">LIFE-SAVING RIP CURRENT SURVIVAL RULES</div>
+      <div class="dbg-card" style="display:grid; gap:6px; font-size:10px; color:var(--slate);">
+        <div><strong style="color:var(--high);">1. NEVER FIGHT THE CURRENT:</strong> It pulls seaward horizontally, not under.</div>
+        <div><strong style="color:var(--low);">2. SWIM PARALLEL TO SHORE:</strong> Escape sideways out of the narrow rip channel.</div>
+        <div><strong style="color:var(--mod);">3. FLOAT &amp; SIGNAL:</strong> Roll onto your back and wave for beach lifeguards.</div>
+      </div>
+    `;
+  }
+}
+
+if (new URLSearchParams(window.location.search).get("view") === "debug") {
+  setTimeout(() => {
+    const el = document.getElementById("sec-debug");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, 350);
+}
+
+renderDbgPhone();
 detectLocation();
 syncAllLive();
 </script>
