@@ -410,7 +410,7 @@
                         android:layout_height="50dp"
                         android:background="@drawable/bg_btn_sos"
                         android:text="🚨  DISPATCH TEST RIP ALERT"
-                        android:textColor="@color/white"
+                        android:textColor="@color/deep_navy"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -424,7 +424,7 @@
                 android:layout_marginBottom="32dp"
                 android:background="@drawable/bg_btn_cyan"
                 android:text="SAVE ALERT PREFERENCES"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_navy"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 

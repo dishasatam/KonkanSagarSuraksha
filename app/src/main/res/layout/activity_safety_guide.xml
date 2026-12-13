@@ -37,7 +37,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
                     android:text="Rip Current Survival &amp; Escape"
-                    android:textColor="@color/white"
+                    android:textColor="@color/deep_navy"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -90,7 +90,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="20dp"
                 android:text="THE 3 GOLDEN SURVIVAL RULES"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_navy"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -206,7 +206,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="20dp"
                 android:text="KONKAN COASTAL EMERGENCY HELPLINES"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_navy"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -230,7 +230,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="• National Emergency / Coastal Police: 112"
-                        android:textColor="@color/white"
+                        android:textColor="@color/deep_navy"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 

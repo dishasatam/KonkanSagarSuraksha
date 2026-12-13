@@ -240,7 +240,7 @@
                                     android:background="@drawable/bg_btn_cyan"
                                     android:maxLines="1"
                                     android:text="VIEW DIAGNOSTICS"
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/deep_navy"
                                     android:textSize="11sp"
                                     android:textStyle="bold" />
 
@@ -554,7 +554,7 @@
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="● SYNCING..."
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/deep_navy"
                                     android:textSize="10sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -708,7 +708,7 @@
                         android:gravity="center"
                         android:text="🏖️ Explore All 137+ Beaches &amp; Sectors"
                         android:textAllCaps="false"
-                        android:textColor="@color/ocean_abyss"
+                        android:textColor="@color/deep_navy"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -753,7 +753,7 @@
                         android:imeOptions="actionSearch"
                         android:inputType="text"
                         android:maxLines="1"
-                        android:textColor="@color/white"
+                        android:textColor="@color/deep_navy"
                         android:textColorHint="@color/text_hint"
                         android:textSize="13sp" />
 
@@ -789,7 +789,7 @@
                             android:paddingHorizontal="14dp"
                             android:paddingVertical="7dp"
                             android:text="All (175)"
-                            android:textColor="@color/ocean_abyss"
+                            android:textColor="@color/deep_navy"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -1101,7 +1101,7 @@
                                     android:background="@drawable/bg_btn_cyan"
                                     android:paddingHorizontal="14dp"
                                     android:text="🔄 SYNC LIVE"
-                                    android:textColor="@color/ocean_abyss"
+                                    android:textColor="@color/deep_navy"
                                     android:textSize="11sp"
                                     android:textStyle="bold" />
 
@@ -1309,7 +1309,7 @@
                                     android:paddingHorizontal="14dp"
                                     android:paddingVertical="8dp"
                                     android:text="DIAL 112"
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/deep_navy"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -1373,7 +1373,7 @@
                                     android:paddingHorizontal="14dp"
                                     android:paddingVertical="8dp"
                                     android:text="DIAL 1554"
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/deep_navy"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -1437,7 +1437,7 @@
                                     android:paddingHorizontal="14dp"
                                     android:paddingVertical="8dp"
                                     android:text="DIAL 108"
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/deep_navy"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -1509,7 +1509,7 @@
                                 android:paddingHorizontal="12dp"
                                 android:paddingVertical="6dp"
                                 android:text="OPEN"
-                                android:textColor="@color/white"
+                                android:textColor="@color/deep_navy"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>

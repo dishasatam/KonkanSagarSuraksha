@@ -290,7 +290,7 @@ public class MainActivity extends AppCompatActivity {
                 isSortNearest = !isSortNearest;
                 if (isSortNearest) {
                     chipSortNearest.setBackgroundResource(R.drawable.bg_chip_selected);
-                    chipSortNearest.setTextColor(ContextCompat.getColor(this, R.color.white));
+                    chipSortNearest.setTextColor(ContextCompat.getColor(this, R.color.deep_navy));
                     if (userLocation == null) {
                         requestGpsLocation();
                     }
@@ -307,7 +307,7 @@ public class MainActivity extends AppCompatActivity {
         for (TextView chip : allChips) {
             if (chip == selectedChip) {
                 chip.setBackgroundResource(R.drawable.bg_chip_selected);
-                chip.setTextColor(ContextCompat.getColor(this, R.color.white));
+                chip.setTextColor(ContextCompat.getColor(this, R.color.deep_navy));
             } else {
                 chip.setBackgroundResource(R.drawable.bg_chip_unselected);
                 chip.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
@@ -319,7 +319,7 @@ public class MainActivity extends AppCompatActivity {
         for (TextView chip : allRiskChips) {
             if (chip == selected) {
                 chip.setBackgroundResource(R.drawable.bg_chip_selected);
-                chip.setTextColor(ContextCompat.getColor(this, R.color.white));
+                chip.setTextColor(ContextCompat.getColor(this, R.color.deep_navy));
             } else {
                 chip.setBackgroundResource(R.drawable.bg_search_bar);
                 if (chip == chipRiskHigh) {

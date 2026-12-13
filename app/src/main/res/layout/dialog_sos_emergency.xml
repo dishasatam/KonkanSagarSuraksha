@@ -104,7 +104,7 @@
                 android:layout_height="46dp"
                 android:background="@drawable/bg_btn_cyan"
                 android:text="📍 BROADCAST GPS LOCATION &amp; SOS"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_navy"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -116,7 +116,7 @@
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_btn_sos"
                 android:text="⚓ CALL INDIAN COAST GUARD (1554)"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_navy"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 

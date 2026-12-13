@@ -72,7 +72,7 @@ public class RipCurrentDiagramView extends View {
         escapePaint.setPathEffect(new DashPathEffect(new float[]{15f, 10f}, 0f));
 
         textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        textPaint.setColor(Color.WHITE);
+        textPaint.setColor(0xFF0F172A);
         textPaint.setTextSize(26f);
         textPaint.setFakeBoldText(true);
 

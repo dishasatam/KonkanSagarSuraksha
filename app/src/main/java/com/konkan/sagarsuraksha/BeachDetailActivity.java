@@ -208,7 +208,7 @@ public class BeachDetailActivity extends AppCompatActivity {
         for (TextView t : tabs) {
             if (t == selectedTab) {
                 t.setBackgroundResource(R.drawable.bg_chip_selected);
-                t.setTextColor(ContextCompat.getColor(this, R.color.white));
+                t.setTextColor(ContextCompat.getColor(this, R.color.deep_navy));
             } else {
                 t.setBackgroundResource(R.drawable.bg_chip_unselected);
                 t.setTextColor(ContextCompat.getColor(this, R.color.text_primary));

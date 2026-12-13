@@ -37,11 +37,11 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_image_scrim" />
 
-                <!-- Elegant gradient overlay (replaces WaveView) -->
+                <!-- Light frosted overlay -->
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="#990A192F" />
+                    android:background="#66F4F8FB" />
 
                 <!-- Navigation Bar Overlay -->
                 <LinearLayout
@@ -55,11 +55,11 @@
                         android:id="@+id/btnBack"
                         android:layout_width="38dp"
                         android:layout_height="38dp"
-                        android:background="#66FFFFFF"
+                        android:background="#CCF4F8FB"
                         android:src="@drawable/ic_arrow_back"
                         android:padding="8dp"
                         android:contentDescription="Back"
-                        app:tint="@color/white" />
+                        app:tint="@color/deep_navy" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -67,7 +67,7 @@
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
                         android:text="Rip-Current Safety Diagnostics"
-                        android:textColor="@color/white"
+                        android:textColor="@color/deep_navy"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -98,7 +98,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Ganpatipule Beach"
-                        android:textColor="@color/white"
+                        android:textColor="@color/deep_navy"
                         android:textSize="24sp"
                         android:textStyle="bold" />
 
@@ -144,7 +144,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:text="STRICT RED FLAG: Strong seaward rip current detected. Avoid water entering."
-                        android:textColor="@color/white"
+                        android:textColor="@color/deep_navy"
                         android:textSize="12sp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -236,7 +236,7 @@
                             android:gravity="center"
                             android:paddingVertical="8dp"
                             android:text="+1 Hour"
-                            android:textColor="@color/ocean_abyss"
+                            android:textColor="@color/deep_navy"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -250,7 +250,7 @@
                             android:gravity="center"
                             android:paddingVertical="8dp"
                             android:text="+2 Hours"
-                            android:textColor="@color/white"
+                            android:textColor="@color/deep_navy"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -264,7 +264,7 @@
                             android:gravity="center"
                             android:paddingVertical="8dp"
                             android:text="+3 Hours"
-                            android:textColor="@color/white"
+                            android:textColor="@color/deep_navy"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -344,7 +344,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Falling Ebb Peak"
-                                android:textColor="@color/white"
+                                android:textColor="@color/deep_navy"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -615,7 +615,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_sos"
                     android:text="CALL LIFEGUARD 112"
-                    android:textColor="@color/white"
+                    android:textColor="@color/deep_navy"
                     android:textStyle="bold" />
 
                 <Button
@@ -626,7 +626,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_cyan"
                     android:text="HOW TO ESCAPE RIP"
-                    android:textColor="@color/ocean_abyss"
+                    android:textColor="@color/deep_navy"
                     android:textStyle="bold" />
             </LinearLayout>
 
