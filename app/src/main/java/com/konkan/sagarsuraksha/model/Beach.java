@@ -321,7 +321,7 @@ private static final int[] ALL_STATION_IMAGES = {
             if (n.contains("devgarh") || n.contains("devgad")) return R.drawable.beach_devgarh;
             if (n.contains("kunkeshwar")) return R.drawable.beach_kunkeshwar;
             if (n.contains("vijaydurg")) return R.drawable.beach_vijaydurg;
-            if (n.contains("achra")) return R.drawable.beach_achra;
+            if (n.contains("achra") || n.contains("achara")) return R.drawable.beach_achra;
             if (n.contains("chiwla")) return R.drawable.beach_chiwla;
             if (n.contains("kelva")) return R.drawable.beach_kelva;
             if (n.contains("paradise")) return R.drawable.beach_paradise;
